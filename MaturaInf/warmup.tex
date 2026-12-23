@@ -1,0 +1,94 @@
+\section{Rozgrzewka}
+
+\begin{infonote}[Start]
+Aby wykonać napisany program trzeba go najpierw skompilować.
+Plik o nazwie \texttt{main.cpp} kompilujemy poleceniem
+\begin{lstlisting}[numbers=none]
+g++ main.cpp -main
+\end{lstlisting}
+Generuje to plik wykonawczy o nazwe \texttt{main}, który następnie możemy uruchomić poleceniem
+\begin{lstlisting}[numbers=none]
+./main
+\end{lstlisting}
+Oczywiście nazwa pliku wykonawczego jest dowolna i nie musi być taka sama jak pliku źródłowego (możemy skompilować \texttt{main.cpp} do \texttt{abcd}).
+Jeśli nie podamy nazwy pliku wykonawczego, to defaultowo dostaniemy \texttt{a.out}.
+Język \texttt{C++} domyślnie nie informuje nas o błedach w kodzie.
+Możemy włączyć tę opcje flagami kompilacji
+Flagi \texttt{-Wall}, sprawi, że kompilator ostrzeże nas o potencjalnych problemach w kodzie, które zauważył.
+Natomiast \texttt{-Werror}, sprawi, że kompilator będzie traktował ostrzeżenia jako błedy.
+\begin{lstlisting}[numbers=none]
+g++ main.cpp -Wall -Werror -main
+\end{lstlisting}
+Ponadto wygodnie jest wymusić wersję języka, możemy to zrobić flagą \texttt{-std=c++20}.
+C++ ma wersję 98, 03, 11, 14, 17, 20, 23, 26, z czego 23/26 są dość świeże nie koniecznie potrzebne jeśli nie używamy nowych funkcji, najlepiej użyc wersji 17/20.
+Aby uruchomić program w \texttt{C++} potrzebujemy funkcji \texttt{main}, gdzie zaczyna się wykonywanie programu.
+\begin{lstlisting}[language=C++, numbers=none]
+int main() {
+
+    return 0;
+}
+\end{lstlisting}
+Tutorial \texttt{C++}: https://www.w3schools.com/cpp/default.asp.
+Wystarczy nam sekcja TUTORIAL, FUNCTIONS i FILES.
+\end{infonote}
+
+\begin{practicetask}[]
+Napisz program, który wczyta imię użytkownika i wypisze powitanie.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wczyta liczbę całkowitą $n$ i sprawdzi, czy jest liczbą parzystą.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wczyta liczbę całkowitą $n$ i obliczy jej kwadrat.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wczyta liczby całkowite $a,b$ i obliczy ich sumę, różnicę, iloczyn oraz iloraz.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wczyta liczby rzeczywiste $a,b$ i obliczy obwód oraz pole prostokąta o bokach $a$ i $b$.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wczyta liczby rzeczywiste $a,b,c$ i sprawdzi czy są bokami trójkąta prostokątnego.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wczyta rok i sprawdzi, czy jest to rok przestępny. 
+Rok jest przestępny, jeśli dzieli się przez 4, ale nie dzieli się przez 100, chyba że dzieli się przez 400.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wczyta liczby rzeczywiste $x_1,y_1,x_2,y_2$ i obliczy odległość między punktami $(x_1,y_1)$ i $(x_2,y_2)$.
+Aby policzyć pierwiastek kwadratowy użyj
+\begin{lstlisting}[language=C++, numbers=none]
+#include <cmath>
+using namespace std;
+
+int main() {
+    double x = 5;
+    double y = sqrt(x);
+    return 0;
+}
+\end{lstlisting}
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wczyta liczby rzeczywiste $a,b,c$ i rozwiąże równanie $ax^2+bx+c=0$.
+Program powinien wydrukować albo informację, że nie ma w zbiorze liczb rzeczywistych rozwiązania, albo wypisać wszystkie rozwiązania. 
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz funkcję, która oblicza wartość bezwzględną z liczby.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz funkcję, która oblicza maximum dwóch liczb.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz funkcję, która oblicza minimum dwóch liczb.
+\end{practicetask}

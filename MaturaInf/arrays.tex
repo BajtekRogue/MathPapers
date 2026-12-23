@@ -1,0 +1,103 @@
+\section{Tablice}
+
+\begin{infonote}[Generowanie Liczb Losowych]
+Aby móc generować liczby losowe musimy załączyć headery \texttt{<cstdlib>} (dla \texttt{rand} oraz \texttt{srand}) jak i \texttt{<ctime>} (dla \texttt{time}).
+Na początku \texttt{main()}, trzeba podać seed generatorowi aktualnego czasu, inaczej zawsze będzie zwracał to samo.
+Funkcja \texttt{std::rand()} generuje losową liczbę całkowitą.
+Aby wylosować liczbę z przedziału $[0, M-1]$, używamy:
+$\texttt{rand() \% M}$, natomiast z przedziału $[a, b]$, używamy:
+$\texttt{rand() \% (b - a + 1) + a}$.
+\begin{lstlisting}[language=C++, numbers=none]
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+
+using namespace std;
+
+int main() {
+    // Seed the generator once at the start of the program
+    srand(time(nullptr));
+
+    int n = 10;
+    int T[10];
+
+    for (int i = 0; i < n; i++) {
+        // Generate a random number between 1 and 100
+        T[i] = rand() % 100 + 1;
+    }
+
+    for (int i = 0; i < n; i++) {
+        cout << T[i] << " ";
+    }
+
+    return 0;
+}
+\end{lstlisting}
+\end{infonote}
+
+\begin{practicetask}[]
+Napisz program, który deklaruje tablice rozmiaru 10, wczyta 10 liczb od użytkownika, a następnie wypisze je w tej samej kolejności.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wygeneruje tablicę 20 liczb losowych z przedziału $[1, 100]$ i wypisze je w odwrotnej kolejności.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wygeneruje tablicę 20 liczb losowych z przedziału $[1, 100]$ i obliczy ich sumę.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wygeneruje tablicę 20 liczb losowych z przedziału $[1, 100]$ i obliczy ich średnią arytmetyczną.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wygeneruje tablicę 20 liczb losowych z przedziału $[1, 100]$ i obliczy ich wariancję.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wygeneruje tablicę 20 liczb losowych z przedziału $[1, 100]$ i obliczy, ile z nich jest parzystych a ile nieparzystych.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wygeneruje tablicę 20 liczb losowych z przedziału $[1, 100]$ i znajdzie najmniejszą liczbę w tej tablicy.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wygeneruje tablicę 20 liczb losowych z przedziału $[1, 100]$ i znajdzie index, na którym występuje najmniejsza liczba.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wygeneruje tablicę 20 liczb losowych z przedziału $[1, 100]$.
+Następnie wczytuje liczbę $x$ i sprawdzi, czy wystepuje ona w tablicy.
+Jeśli tak, zwraca index na którym wystepuje, w przeciwnym wypadku zwraca \texttt{-1}.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wygeneruje tablicę 20 liczb losowych z przedziału $[1, 100]$ i wypisze te z nich, które są większe niż ich średnia arytmetyczna.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wygeneruje tablicę 20 liczb losowych z przedziału $[1, 100]$, a następnie odwróci kolejność liczb w tablicy i wypisze zmodyfikowaną tablice.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wygeneruje tablicę 20 liczb losowych z przedziału $[1, 100]$ i sprawdzi, czy jest ona posortowana (rosnąco).
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wygeneruje tablicę 20 liczb losowych z przedziału $[1, 100]$ i znajdzie drugi największy element w tablicy oraz pozycje na której się znajduje.
+Jeśli takiego nie ma, wypisz odpowiednią informację.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wygeneruje tablicę 100 liczb losowych z przedziału $[1, 20]$ i wypisze, ile razy każda z liczb wystąpiła.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wygeneruje tablicę 20 liczb losowych z przedziału $[1, 100]$ i ją posortuje (wymyśl swój algorytm).
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wczyta liczbę całkowitą $n$ i skonstruuje liczbę, której cyfry są cyframi $n$ w odwrotnej kolejności.
+\end{practicetask}

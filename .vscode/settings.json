@@ -1,5 +1,16 @@
 {
     "cSpell.words": [
-        "podnapisem"
+        "cout",
+        "cstdlib",
+        "endl",
+        "fout",
+        "fstream",
+        "getline",
+        "headery",
+        "ifstream",
+        "nullptr",
+        "ofstream",
+        "podnapisem",
+        "srand"
     ]
 }

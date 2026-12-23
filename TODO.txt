@@ -1,0 +1,32 @@
+Algorytmy matematyczne i liczbowe
+Algorytm Euklidesa
+Sprawdzanie pierwszości liczby
+Sito Eratostenesa
+Wyznaczanie n-tego wyrazu ciągu Fibonacciego
+Zamiana liczby z systemu dziesiętnego na dowolny
+Zamiana liczby z systemu dowolnego na dziesiętny
+Wyznaczanie miejsca zerowego funkcji
+Obliczanie pierwiastka kwadratowego liczby
+Obliczanie wartości wielomianu za pomocą schematu Hornera
+Potęgowanie sposobem naiwnym
+Potęgowanie szybkie
+Potęgowanie modulo
+Wydawanie reszty z użyciem algorytmu zachłannego
+Wyszukiwanie i przetwarzanie danych
+Przeszukiwanie liniowe
+Przeszukiwanie binarne
+Wyszukiwanie wzorca w tekście
+Odwrotna notacja polska
+Szukanie najdłuższego wspólnego podciągu
+Algorytmy sortowania
+Sortowanie bąbelkowe
+Sortowanie przez wybór
+Sortowanie przez wstawianie
+Sortowanie kubełkowe
+Sortowanie szybkie
+Sortowanie przez scalanie
+Szyfrowanie
+Szyfrowanie Cezara
+Szyfrowanie płotkowe
+Szyfrowanie Vigenère'a
+Szyfrowanie Playfair

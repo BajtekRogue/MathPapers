@@ -22,7 +22,7 @@ compile_commands.json
 *.so
 *.exe
 
-.vscode/
+# .vscode/
 .idea/
 
 .DS_Store

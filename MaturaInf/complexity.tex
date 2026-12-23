@@ -1,0 +1,120 @@
+\section{Złożoność Obliczeniowa}
+
+\begin{infonote}[Notacja Duże O]
+Złożoność obliczeniowa opisuje ilość zasobów potrzebnych do wykonania algorytmu w zależności od rozmiaru danych wejściowych $n$.
+Najczęściej analizujemy \textbf{złożoność czasową}, czyli liczbę operacji wykonywanych przez algorytm w zależności od $n$.
+Notacja dużego $\mathcal{O}$ opisuje asymptotyczne tempo wzrostu funkcji.
+Pozwala określić, jak szybko rośnie liczba operacji algorytmu dla dużych danych wejściowych.
+Formalnie, dla funkcji $f,g:\mathbb{N}\to [0; +\infty]$ piszemy
+\[
+f(n)=\mathcal{O}(g(n))
+\]
+jeżeli istnieją stałe $M>0$ oraz $N\in\mathbb{N}$ takie, że:
+\[
+\forall n\geq N:\quad f(n)\leq M\cdot g(n).
+\]
+Innymi słowy, $g(n)$ ogranicza tempo wzrostu $f(n)$ z dokładnością do stałego mnożnika.
+Ponadto jeśli $\lim_{n\to\infty} \frac{f(n)}{g(n)}\ne \infty$, mamy $f(n)=\mathcal{O}(g(n))$.
+Przykładowe klasy złożoności:
+\begin{center}
+\begin{tabular}{c|c}
+Złożoność & Nazwa \\ \hline
+$\mathcal{O}(1)$ & stała \\
+$\mathcal{O}(\log (n))$ & logarytmiczna \\
+$\mathcal{O}(n)$ & liniowa \\
+$\mathcal{O}(n\log (n))$ & liniowo-logarytmiczna \\
+$\mathcal{O}(n^2)$ & kwadratowa \\
+$\mathcal{O}(n^3)$ & sześcienna \\
+$\mathcal{O}(2^n)$ & wykładnicza \\
+$\mathcal{O}(n!)$ & silniowa
+\end{tabular}
+\end{center}
+
+\textbf{Praktyczne zasady}
+
+\begin{itemize}
+    \item Stałe mnożniki pomijamy:
+    \[
+    \mathcal{O}(5n)=\mathcal{O}(n).
+    \]
+    \item Składniki o niższym tempie wzrostu pomijamy:
+    \[
+    \mathcal{O}(n^2+n+1)=\mathcal{O}(n^2).
+    \]
+    \item Złożoności kolejnych fragmentów kodu dodajemy, a wynik upraszczamy:
+    \[
+    \mathcal{O}(f(n)+g(n))
+    =\mathcal{O}(\max(f(n),g(n))).
+    \]
+    \item Zagnieżdżone pętle mnożą swoje złożoności.
+\end{itemize}
+\end{infonote}
+
+\begin{theorytask}[]
+Dla podanych funkcji uprość je maksymalnie w notacji $\mathcal{O}$
+\begin{itemize}
+    \item $n^2+5n+12$
+    \item $3n^3+7n^2+n$
+    \item $n+\log (n)$
+    \item $n^2+n\log (n)$
+    \item $n\log (n)+n$
+    \item $5n^2+100n\log (n)+42$
+    \item $2^n+n^{10}$
+    \item $n^3+2^n$
+    \item $(\log (n))^2+\log (n)$
+    \item $n^2\log (n)+n^2$
+    \item $7n^4+3n^2\log (n)+100n$
+    \item $n^2+2n^3+5^n$
+\end{itemize}
+\end{theorytask}
+
+\begin{theorytask}[]
+Jaka jest najmniejsza wartość $n$, dla której algorytm o złożoności $100n^2$ działa (na tej samej maszynie) szybciej od algorytmu o złożoności $2^n$?
+\end{theorytask}
+
+\begin{theorytask}[]
+Dla każdej funkcji $f(n)$ i czasu $t$ w poniższej tabeli określ największy rozmiar danych $n$, dla których algorytm wykona obliczenia w czasie $t$.
+
+Zakładamy, że algorytm rozwiązujący problem potrzebuje $f(n)$ mikrosekund dla danych rozmiaru $n$.
+
+\begin{center}
+\begin{tabular}{c|c|c|c|c|c|c|c}
+ & 1 sek. & 1 min. & 1 godz. & 1 dzień & 1 miesiąc & 1 rok & 1 wiek \\ \hline
+$\log (n)$ & & & & & & & \\
+$\sqrt{n}$ & & & & & & & \\
+$n$ & & & & & & & \\
+$n\log (n)$ & & & & & & & \\
+$n^2$ & & & & & & & \\
+$n^3$ & & & & & & & \\
+$2^n$ & & & & & & & \\
+$n!$ & & & & & & &
+\end{tabular}
+\end{center}
+\end{theorytask}
+
+\begin{theorytask}[]
+Uporządkuj następujące funkcje rosnąco względem porządku $\mathcal{O}$.
+\begin{itemize}
+    \item $n^\pi$
+    \item $\sqrt{2\pi n}$
+    \item $n+13$
+    \item $10^n$
+    \item $33^n$
+    \item $n^2\log (n)$
+    \item $e^\pi$
+    \item $(\log (n))^{11}$
+\end{itemize}
+\end{theorytask}
+
+\begin{theorytask}[]
+Uporządkuj następujące funkcje rosnąco względem porządku $\mathcal{O}$.
+\begin{itemize}
+    \item $2^{\sqrt{\log (n)}}$
+    \item $2^n$
+    \item $n^{4/3}$
+    \item $n(\log (n))^3$
+    \item $n^{\log (n)}$
+    \item $2^{2^n}$
+    \item $2^{n^2}$
+\end{itemize}
+\end{theorytask}

@@ -1,0 +1,118 @@
+\section{Pliki}
+
+\begin{infonote}[Pliki Tekstowe]
+Do odczytywania i zapisywania danych w plikach tekstowych (\texttt{.txt}) służy biblioteka \texttt{<fstream>}.
+Do odczytywania danych z pliku wykorzystujemy obiekt typu \texttt{ifstream}.
+\begin{lstlisting}[language=C++, numbers=none]
+#include <fstream>
+using namespace std;
+
+int main() {
+    ifstream fin("dane.txt");
+
+    int a, b;
+    string s;
+
+    fin >> a >> b >> s;
+
+    fin.close();
+}
+\end{lstlisting}
+Operator \texttt{>>} działa tak samo jak przy wczytywaniu danych z \texttt{cin}. Pomija białe znaki, a następnie odczytuje kolejną wartość.
+Możemy również wczytywać dane w pętli, aż do końca pliku:
+\begin{lstlisting}[language=C++, numbers=none]
+int x;
+while (fin >> x) {
+    // do something with x
+}
+\end{lstlisting}
+Jeżeli chcemy wczytać cały wiersz tekstu, łącznie ze spacjami, wykorzystujemy funkcję \texttt{getline()}.
+\begin{lstlisting}[language=C++, numbers=none]
+string line;
+while (getline(fin, line)) {
+    // do something with line
+}
+\end{lstlisting}
+Do zapisywania danych wykorzystujemy obiekt typu \texttt{ofstream}.
+
+\begin{lstlisting}[language=C++, numbers=none]
+ofstream fout("wynik.txt");
+
+int x = 42;
+string s = "Hello world";
+
+fout << x << endl;
+fout << s << endl;
+
+fout.close();
+\end{lstlisting}
+Operator \texttt{<<} działa tak samo jak przy wypisywaniu danych za pomocą \texttt{cout}.
+Podsumowując:
+\begin{itemize}
+    \item \texttt{ifstream} -- otwiera plik do odczytu.
+    \item \texttt{ofstream} -- otwiera plik do zapisu.
+    \item \texttt{getline(fin, s)} -- wczytuje cały wiersz, łącznie ze spacjami.
+    \item \texttt{fin.close()} -- zamyka plik.
+    \item Jeżeli plik nie istnieje podczas otwierania go za pomocą \texttt{ofstream}, zostanie utworzony.
+    \item Otwarcie istniejącego pliku za pomocą \texttt{ofstream} domyślnie usuwa jego poprzednią zawartość.
+\end{itemize}
+\end{infonote}
+
+\href{https://github.com/BajtekRogue/MathPapers/MaturaInf/data/dane1.txt}
+     {Pobierz dane1.txt}
+
+\href{https://github.com/BajtekRogue/MathPapers/MaturaInf/data/dane2.txt}
+     {Pobierz dane2.txt}
+
+\begin{practicetask}[]
+Napisz program, który wczyta z pliku \texttt{dane.txt} jedną liczbę całkowitą i zapisze jej wartość do pliku \texttt{wynik.txt}.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wczyta z pliku \texttt{dane.txt} dwa słowa i zapisze je w odwrotnej kolejności do pliku \texttt{wynik.txt}.
+\end{practicetask}
+
+\begin{practicetask}[]
+W pliku \texttt{dane1.txt} znajduje się $1000$ liczb całkowitych. 
+Napisz program, który obliczy i zapisze do pliku \texttt{wynik.txt}:
+\begin{itemize}
+    \item największą liczbę,
+    \item najmniejszą liczbę,
+    \item średnią arytmetyczną.
+\end{itemize}
+\end{practicetask}
+
+\begin{practicetask}[]
+W pliku \texttt{dane1.txt} znajduje się $1000$ liczb całkowitych.  
+Napisz program, który policzy, ile z nich jest parzystych, a ile nieparzystych. Wyniki zapisz do pliku \texttt{wynik.txt}.
+\end{practicetask}
+
+\begin{practicetask}[]
+W pliku \texttt{dane1.txt} znajduje się $1000$ liczb całkowitych. 
+Napisz program, który wczyta wszystkie liczby i zapisze do pliku \texttt{wynik.txt} te z nich, które są liczbami pierwszymi.
+\end{practicetask}
+
+\begin{practicetask}[]
+W pliku \texttt{dane2.txt} znajduje się ciąg słów. 
+Napisz program, który policzy, ile słów znajduje się w pliku, a następnie zapisze wynik do pliku \texttt{wynik.txt}.
+\end{practicetask}
+
+\begin{practicetask}[]
+W pliku \texttt{dane2.txt} znajduje się ciąg słów. 
+Napisz program, który znajdzie najdłuższe słowo i zapisze je do pliku \texttt{wynik.txt}.
+\end{practicetask}
+
+\begin{practicetask}[]
+W pliku \texttt{dane1.txt} znajduje się $1000$ liczb całkowitych. 
+Napisz program, który policzy, ile razy występuje każda z nich. Wyniki zapisz do pliku \texttt{wynik.txt}.
+\end{practicetask}
+
+\begin{practicetask}[]
+W pliku \texttt{dane2.txt} znajduje się ciąg słów. 
+Napisz program, który zapisze do pliku \texttt{wynik.txt} tylko te słowa, które są palindromami.
+\end{practicetask}
+
+\begin{practicetask}[]
+W pliku \texttt{dane1.txt} znajduje się $1000$ liczb całkowitych. 
+Napisz program, który obliczy długość najdłuższego ciągu kolejnych liczb rosnących i zapisze wynik do pliku \texttt{wynik.txt}.
+\end{practicetask}

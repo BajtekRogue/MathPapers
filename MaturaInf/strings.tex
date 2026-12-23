@@ -1,0 +1,78 @@
+\section{Stringi}
+
+\begin{infonote}[Kody ASCII]
+Każdy znak w komputerze jest reprezentowany przez liczbę, która określa jego kod. 
+Jednym z podstawowych standardów kodowania jest \textbf{ASCII} (American Standard Code for Information Interchange).
+W standardzie ASCII:
+\begin{itemize}
+    \item Wielkie litery \texttt{A-Z} mają kody od $65$ do $90$.
+    \item Małe litery \texttt{a-z} mają kody od $97$ do $122$.
+    \item Cyfry \texttt{0-9} mają kody od $48$ do $57$.
+\end{itemize}
+Kody kolejnych liter alfabetu są kolejnymi liczbami. Co więcej, kod małej litery jest zawsze o $32$ większy od kodu odpowiadającej jej wielkiej litery.
+Przykładowo:
+\[
+\begin{aligned}
+    \operatorname{ASCII}(\texttt{\textquotesingle A\textquotesingle}) &= 65,\\
+    \operatorname{ASCII}(\texttt{\textquotesingle a\textquotesingle}) &= 97,\\
+    \operatorname{ASCII}(\texttt{\textquotesingle A\textquotesingle}) + 32 &= \operatorname{ASCII}(\texttt{\textquotesingle a\textquotesingle}).
+\end{aligned}
+\]
+Dzięki temu możemy łatwo zamieniać wielkość liter, dodając lub odejmując $32$ od ich kodów.
+W języku $\texttt{C++}$ do konwersji między znakami a ich kodami można wykorzystać rzutowanie na typ \texttt{int}:
+\begin{lstlisting}[language=C++, numbers=none]
+char x = 'A';
+int y = static_cast<int>(x);       // 65
+char z = static_cast<char>(x + 32); // 'a'
+\end{lstlisting}
+ASCII obejmuje tylko podstawowy zestaw znaków, dlatego nie zawiera polskich znaków diakrytycznych, takich jak \texttt{ą}, \texttt{ę} czy \texttt{ł}. Współcześnie stosuje się przede wszystkim Unicode, np. kodowanie UTF-8.
+\end{infonote}
+
+\begin{practicetask}[]
+Napisz program, który wczyta napis i odwróci go.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wczyta napis i sprawdzi czy jest palindromem (czytany od przodu i od tyłu brzmi tak samo, np. \texttt{"kajak"}).
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wczyta napis i sprawdzi ile zawiera on samogłosek.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wczyta napis i zamieni wszystkie wielkie litery na małe.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wczyta napis i wypisze, ile razy każda litera występuje.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wczyta dwa napisy i sprawdzi, czy są anagramami (mają te same litery w różnej kolejności np. \texttt{"listen"} oraz \texttt{"silent"}).
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wczyta napis i sprawdzi czy jest ciągiem liter \texttt{a} po którym występuje ciag liter \texttt{b} (ciąg może być pusty np. \texttt{aaa}, \texttt{ab} są pozytywnymi przykładami ale \texttt{abab} nie jest).
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wczyta napis i usunie z niego wszystkie spacje.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wczyta napis i obliczy sumę cyfr, które zawiera.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wczyta dwa napisy i sprawdzi, czy jeden z nich jest podnapisem drugiego (np \texttt{aba} jest podnapisem \texttt{cabad}).
+Jeśli tak, wypisz index na którym się zaczyna, w przeciwnym wypadku wypisz \texttt{-1}.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wczyta napis i wypisze jego kompresje licząc kolejne identyczne znaki (np. dla \texttt{"AAABBBCCDAA"} wypisz \texttt{"3A3B2C1D2A"}).
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wczyta napis i znajdzie długość najdłuższego ciągu identycznych znaków.
+\end{practicetask}

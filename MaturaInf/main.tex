@@ -1,0 +1,121 @@
+\documentclass[11pt,a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{lmodern} 
+\usepackage{textcomp}
+\usepackage{upquote}
+\usepackage[T1]{fontenc}
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
+\usepackage[polish,shorthands=off]{babel}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definicja}
+\newtheorem{theorem}{Twierdzenie}
+\newcommand{\noteref}[1]{[\ref{#1}]}
+
+\definecolor{infobg}{RGB}{255,248,230}    
+\definecolor{infoborder}{RGB}{217,119,6}
+\definecolor{theorybg}{RGB}{240,244,248} 
+\definecolor{theoryborder}{RGB}{30,58,138}
+\definecolor{practicebg}{RGB}{235,247,238}
+\definecolor{practiceborder}{RGB}{6,95,70}
+
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codebackground}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{cppstyle}{
+    language=C++,
+    backgroundcolor=\color{codebackground},   
+    commentstyle=\color{green!40!black},
+    keywordstyle=\color{blue},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{red},
+    basicstyle=\ttfamily\small,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2,
+    upquote=true
+}
+\lstset{style=cppstyle}
+
+\newcounter{infocnt}
+\newcounter{theorycnt}
+\newcounter{practicecnt}
+
+\newenvironment{infonote}[1][]
+{\refstepcounter{infocnt}%
+ \begin{tcolorbox}[
+   breakable,
+   colback=infobg,
+   colframe=infoborder,
+   title=\theinfocnt. #1,
+   fonttitle=\bfseries,
+   arc=3mm,
+   boxrule=0.8pt
+ ]}
+{\end{tcolorbox}}
+
+\newenvironment{theorytask}[1][]
+{\refstepcounter{theorycnt}%
+ \begin{tcolorbox}[
+   breakable,
+   colback=theorybg,
+   colframe=theoryborder,
+   title=\thetheorycnt. #1,
+   fonttitle=\bfseries,
+   arc=3mm,
+   boxrule=0.8pt
+ ]}
+{\end{tcolorbox}}
+
+\newenvironment{practicetask}[1][]
+{\refstepcounter{practicecnt}%
+ \begin{tcolorbox}[
+   colback=practicebg,
+   breakable,
+   colframe=practiceborder,
+   title=\thepracticecnt. #1,
+   fonttitle=\bfseries,
+   arc=3mm,
+   boxrule=0.8pt
+ ]}
+{\end{tcolorbox}}
+
+
+\title{\textbf{Matura z Informatyki}}
+\author{Bartek Łabuz}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\chapter{Programowanie}
+\input{warmup.tex}
+\input{loops.tex}
+\input{arrays.tex}
+\input{strings.tex}
+\input{files.tex}
+
+\chapter{Algorytmika}
+\input{mod.tex}
+
+
+
+
+\end{document}

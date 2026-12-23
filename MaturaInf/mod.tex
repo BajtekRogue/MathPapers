@@ -1,0 +1,156 @@
+\section{Arytmetyka Modularna}
+
+\begin{infonote}[Podzielność]\label{note:divisibility}
+\begin{definition}
+    Dla liczb całkowitych $a,b\in\mathbb{Z}$ mówimy, że $a$ jest podzielne przez $b$, jeśli istnieje liczba całkowita $k\in\mathbb{Z}$ taka, że $a=b\cdot k$.
+    Zapisujemy to $b\mid a$.
+\end{definition}
+\textbf{Własności.} Dla dowolnych $a,b,c\in\mathbb{Z}$ mamy:
+\begin{enumerate}
+    \item $a\mid a$
+    \item Jeśli $a\mid b$ oraz $b\mid c$, to $a\mid c$
+    \item Jeśli $a\mid b$ oraz $b\mid a$, to $|a|=|b|$
+    \item Jeśli $a\mid b$ oraz $a\mid c$, to dla dowolnych całkowitych $x,y$ zachodzi $a\mid bx+cy$
+\end{enumerate}
+
+\end{infonote}
+
+\begin{infonote}[Dzielenie z Resztą]\label{note:divmod}
+\begin{theorem} 
+    Dla dowolnej liczby całkowitej $a \in \mathbb{Z}$ oraz dodatniej liczby całkowitej $n \in \mathbb{Z}_+$ istnieją dokładnie dwie takie liczby całkowite $q$ (iloraz) oraz $r$ (reszta), że:
+    \[
+        a = q \cdot n + r, \quad \text{gdzie } 0 \le r < n
+    \]
+    Iloraz $q$ oznaczamy jako $a \;\mathrm{div}\; n$, natomiast resztę $r$ oznaczamy jako $a \bmod n$.
+\end{theorem}
+W matematyce reszta $r$ jest zawsze nieujemna ($0 \le r < n$). 
+Natomiast w języku C++ operator \texttt{\%} dla ujemnej dzielnej zwraca wynik ujemny (np. \texttt{-7 \% 5} daje \texttt{-2} zamiast matematycznego $3$). 
+Aby zawsze uzyskać poprawny matematycznie wynik stosujemy wzór:
+\begin{lstlisting}[language=C++, numbers=none]
+int mod(int a, int n) {
+    return (a % n + n) % n;
+}
+\end{lstlisting}
+\textbf{Własności.} Dla dowolnych $a,b\in\mathbb{Z}$ oraz $n\in\mathbb{Z}_+$ mamy:
+\begin{enumerate}
+    \item $((a \bmod n) + (b \bmod n)) \bmod n = (a+b) \bmod n $
+    \item $((a \bmod n) - (b \bmod n)) \bmod n = (a-b) \bmod n $
+    \item $((a \bmod n) \cdot (b \bmod n)) \bmod n = (a\cdot b) \bmod n $
+\end{enumerate}
+\end{infonote}
+
+\begin{theorytask}[]
+Oblicz $a \;\mathrm{div}\; n$ oraz $a \bmod n$ dla następujących par liczb:
+\begin{enumerate}[label=\alph*)]
+    \item $a = 246, \quad n = 7$
+    \item $a = 1024, \quad n = 3$
+    \item $a = -23, \quad n = 5$
+    \item $a = -1, \quad n = 11$
+    \item $a = 56, \quad n = 1$
+    \item $a = -18, \quad n = 6$
+    \item $a = 0, \quad b = 7$
+\end{enumerate}
+\end{theorytask}
+
+\begin{theorytask}[]
+Jaki wynik zwróci w języku \texttt{C++} wyrażenie \texttt{-19 \% 4}, a jaki powinien być wynik matematyczny $-19 \bmod 4$? 
+Zapisz liczbę $-19$ w postaci $q \cdot 4 + r$, gdzie $0 \le r < 4$.
+\end{theorytask}
+
+\begin{theorytask}[]
+Rozstrzygnij (Prawda/Fałsz) na podstawie definicji podzielności czy:
+\begin{enumerate}[label=\alph*)]
+    \item $5 \mid 0$
+    \item $0 \mid 5$
+    \item $0 \mid 0$
+\end{enumerate}
+\end{theorytask}
+
+\begin{theorytask}[]
+Wiedząc, że $a \bmod 7 = 4$ oraz $b \bmod 7 = 6$, oblicz:
+\begin{enumerate}[label=\alph*)]
+    \item $(a + b) \bmod 7$
+    \item $(a - b) \bmod 7$
+    \item $(a \cdot b) \bmod 7$
+    \item $(a^2 + 2b) \bmod 7$
+\end{enumerate}
+\end{theorytask}
+
+\begin{theorytask}[]
+Wiadomo, że $13 \mid (3x + 2y)$ oraz $13 \mid (4x + 5y)$ dla pewnych liczb całkowitych $x, y \in \mathbb{Z}$. 
+Uzasadnij, że $13 \mid x$ oraz $13 \mid y$.
+\end{theorytask}
+
+\begin{theorytask}[]
+Dla dowolnych $a, b, c \in \mathbb{Z}$ udowodnij własności podzielności \noteref{note:divisibility}.
+\end{theorytask}
+
+\begin{theorytask}[]
+Dla dowolnych $a, b\in \mathbb{Z}$ oraz $n\in\mathbb{Z}_+$ udowodnij własności dzielenia z resztą \noteref{note:divmod}.
+\end{theorytask}
+
+\begin{infonote}[Przystawanie modulo $n$]\label{note:congruences}
+\begin{definition}
+    Niech $n\in\mathbb{Z}_+$.
+    Mówimy, że liczby całkowite $a$ i $b$ przystają do siebie modulo $n$, co zapisujemy jako:
+    \[
+        a \equiv b \pmod{n}
+    \]
+    wtedy i tylko wtedy, gdy dają tę samą resztę z dzielenia przez $n$. Równoważnie liczba $n$ dzieli różnicę $a - b$, czyli $n \mid (a - b)$.
+\end{definition}
+\textbf{Własności.} Dla dowolnych $x,y,z\in\mathbb{Z}$ mamy:
+\begin{itemize}
+    \item $x \equiv x \pmod{n}$
+    \item Jeśli $x \equiv y \pmod{n}$, to $y \equiv x \pmod{n}$
+    \item Jeśli $x \equiv y \pmod{n}$ oraz $y \equiv z \pmod{n}$, to $x \equiv z \pmod{n}$
+\end{itemize}
+Ponadto jeśli $a \equiv b \pmod{n}$ oraz $c \equiv d \pmod{n}$, to
+\begin{itemize}
+    \item $a + c \equiv b + d \pmod{n}$
+    \item $a - c \equiv b - d \pmod{n}$
+    \item $a \cdot c \equiv b \cdot d \pmod{n}$
+    \item $a^k \equiv b^k \pmod{n}$ dla $k\ge0$
+\end{itemize}
+\end{infonote}
+
+\begin{theorytask}[]
+Rozstrzygnij, które z poniższych kongruencji są prawdziwe:
+\begin{enumerate}[label=\alph*)]
+    \item $47 \equiv 12 \pmod{7}$
+    \item $-13 \equiv 22 \pmod{5}$
+    \item $-29 \equiv -5 \pmod{8}$
+    \item $100 \equiv -2 \pmod{17}$
+\end{enumerate}
+\end{theorytask}
+
+\begin{theorytask}[]
+Korzystając z własności potęgowania kongruencji \noteref{note:congruences}, oblicz:
+\begin{enumerate}[label=\alph*)]
+    \item $3^{100} \bmod 8$ 
+    \item $2^{2026} \bmod 7$
+    \item $17^{55} \bmod 9$
+    \item $(12^{40} + 19^{31}) \bmod 13$
+\end{enumerate}
+\end{theorytask}
+
+\begin{theorytask}[]
+Wyznacz dwie ostatnie cyfry (czyli resztę z dzielenia przez $100$) liczby $7^{2026}$. 
+\end{theorytask}
+
+\begin{theorytask}[]
+Udowodnij za pomocą kongruencji, że dla każdej liczby całkowitej $m \in \mathbb{Z}_+$:
+\begin{enumerate}[label=\alph*)]
+    \item Liczba $m^2 + 1$ nigdy nie jest podzielna przez $3$.
+    \item Liczba $m^3 - m$ jest zawsze podzielna przez $6$.
+    \item Liczba $5^m + 2 \cdot 3^{m-1} + 1$ jest podzielna przez $8$
+\end{enumerate}
+\end{theorytask}
+
+\begin{theorytask}[]
+Niech liczba naturalna $N$ ma zapis dziesiętny $\overline{d_k \dots d_1 d_0}$, gdzie $d_0,d_1,\dots$ są jej cyframi. 
+Wykorzystując fakt, że $10 \equiv 1 \pmod{9}$, udowodnij cechę podzielności przez $9$.
+\end{theorytask}
+
+\begin{theorytask}[]
+Dla dowolnych $a, b, c, d \in \mathbb{Z}$ oraz $n \in \mathbb{Z}_+$ udowodnij wszystkie własności kongruencji \noteref{note:congruences}.
+\end{theorytask}

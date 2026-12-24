@@ -20,7 +20,7 @@ Przykładowo:
 \]
 Dzięki temu możemy łatwo zamieniać wielkość liter, dodając lub odejmując $32$ od ich kodów.
 W języku $\texttt{C++}$ do konwersji między znakami a ich kodami można wykorzystać rzutowanie na typ \texttt{int}:
-\begin{lstlisting}[language=C++, numbers=none]
+\begin{lstlisting}[language=C++]
 char x = 'A';
 int y = static_cast<int>(x);       // 65
 char z = static_cast<char>(x + 32); // 'a'

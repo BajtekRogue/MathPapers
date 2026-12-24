@@ -18,7 +18,7 @@ char digit(int w) {
     return 'A' + (w - 10);
 }
 \end{lstlisting}
-Aby zamienić z systemu o podstawie $\beta$ na dziesiętny nie musimy liczyć potęg. 
+Aby zamienić z systemu o podstawie $\beta$ na dziesiętny, nie musimy liczyć potęg. 
 Przeglądamy cyfry od lewej strony i dla każdej mnożymy dotychczasowy wynik przez $\beta$, a następnie dodajemy cyfrę. 
 Dla $(1011)_2$ kolejne wartości wyniku to:
 \[
@@ -34,6 +34,7 @@ int toDecimal(string s, int b) {
 }
 \end{lstlisting}
 Złożoność czasowa to $O(k)$, gdzie $k$ jest liczbą cyfr napisu \texttt{s}.
+
 Z dziesiętnego na system o podstawie $\beta$ bierzemy resztę z dzielenia przez $\beta$, a potem dzielimy liczbę przez $\beta$. 
 Cyfry powstają od końca, dlatego każdą nową dopisujemy \textbf{z przodu} napisu. 
 Liczbę $0$ trzeba obsłużyć osobno.
@@ -75,7 +76,7 @@ Napisz program, który wczyta zapis liczby $s$ oraz podstawy $p$ i $q$ ($2 \le p
 \end{practicetask}
 
 \begin{practicetask}[]
-Napisz program, który dla liczby $n>0$ i podstawy $2 \le b \le 10$ obliczy sumę cyfr oraz liczbę cyfr zapisu $n$ w systemie o podstawie $b$ nie używając napisów ani tablic.
+Napisz program, który dla liczby $n>0$ i podstawy $2 \le b \le 10$ obliczy sumę cyfr oraz liczbę cyfr zapisu $n$ w systemie o podstawie $b$, nie używając napisów ani tablic.
 \end{practicetask}
 
 \begin{practicetask}[]
@@ -84,8 +85,8 @@ Nie ograniczaj podstawy do $16$ -- porównuj cyfry jako liczby, przechowując je
 \end{practicetask}
 
 \begin{practicetask}[]
-W pliku \href{https://raw.githubusercontent.com/BajtekRogue/MathPapers/main/MaturaInf/data/dane3.txt}
-     {dane3.txt} znajduje się $1000$ wierszy. 
+W pliku \href{https://raw.githubusercontent.com/BajtekRogue/MathPapers/main/MaturaInf/data/numbers3.txt}
+     {numbers3.txt} znajduje się $1000$ wierszy. 
 Każdy wiersz zawiera zapis liczby oraz podstawę systemu $b$ ($2 \le b \le 16$), w którym ta liczba jest zapisana. 
 Wartości wszystkich liczb są dodatnie i nie większe niż $1\,000\,000$.
 Napisz program, który znajdzie odpowiedzi na poniższe pytania i zapisze je do pliku \texttt{wyniki.txt}.

@@ -11,7 +11,7 @@ Na potrzeby naszych zadań złożoność czasową oznaczamy $T(n)$ oraz przyjmuj
     \item Odczyt lub zapis pojedynczej wartości kosztuje $1$.
 \end{itemize}
 \textbf{Przykład 1.}
-\begin{lstlisting}[language=C++, numbers=none]
+\begin{lstlisting}[language=C++]
 x = a + b;
 \end{lstlisting}
 Program wykonuje $2$ operacje: dodawanie i przypisanie, czyli
@@ -20,7 +20,7 @@ Program wykonuje $2$ operacje: dodawanie i przypisanie, czyli
 \]
 
 \textbf{Przykład 2.}
-\begin{lstlisting}[language=C++, numbers=none]
+\begin{lstlisting}[language=C++]
 int x = 0;
 for (int i = 0; i < n; i++) {
     x++;
@@ -40,7 +40,7 @@ T(n)=1+1+(n+1)+n+n=3n+3.
 \]
 
 \textbf{Przykład 3.}
-\begin{lstlisting}[language=C++, numbers=none]
+\begin{lstlisting}[language=C++]
 int x = 0;
 for (int i = 0; i < n; i++) {
     for (int j = 0; j < n; j++) {
@@ -71,7 +71,7 @@ Na potrzeby naszych zadań oznaczamy ją $S(n)$ a liczymy liczbę przechowywanyc
 Pomijamy pamięć zajmowaną przez sam kod programu oraz pamięć potrzebną na dane wejściowe.
 
 \textbf{Przykład 1.}
-\begin{lstlisting}[language=C++, numbers=none]
+\begin{lstlisting}[language=C++]
 int x;
 int y;
 int T[10];
@@ -83,7 +83,7 @@ S(n)=1+1+10=12
 komórek pamięci.
 
 \textbf{Przykład 2.}
-\begin{lstlisting}[language=C++, numbers=none]
+\begin{lstlisting}[language=C++]
 int x = 0;
 int y = 0;
 int z = 0;
@@ -94,7 +94,7 @@ S(n)=3.
 \]
 
 \textbf{Przykład 3.}
-\begin{lstlisting}[language=C++, numbers=none]
+\begin{lstlisting}[language=C++]
 int n;
 int T[100];
 \end{lstlisting}
@@ -104,7 +104,7 @@ S(n)=101.
 \]
 
 \textbf{Przykład 4.}
-\begin{lstlisting}[language=C++, numbers=none]
+\begin{lstlisting}[language=C++]
 int n;
 int T[n];
 \end{lstlisting}
@@ -173,7 +173,7 @@ Wyznacz dokładną złożoność czasową oraz pamięciową poniższych program�
 \begin{enumerate}[label=\alph*)]
 \item 
 \leavevmode
-\begin{lstlisting}[language=C++, numbers=none]
+\begin{lstlisting}[language=C++]
 int x = 0;
 int y = 10;
 x = x + y;
@@ -181,7 +181,7 @@ y = x * 2;
 \end{lstlisting}
 \item 
 \leavevmode
-\begin{lstlisting}[language=C++, numbers=none]
+\begin{lstlisting}[language=C++]
 int x = 0;
 for (int i = 0; i < n; i++) {
     x++;
@@ -189,7 +189,7 @@ for (int i = 0; i < n; i++) {
 \end{lstlisting}
 \item 
 \leavevmode
-\begin{lstlisting}[language=C++, numbers=none]
+\begin{lstlisting}[language=C++]
 int x = 0;
 for (int i = 0; i < n; i++) {
     for (int j = 0; j < n; j++) {
@@ -199,7 +199,7 @@ for (int i = 0; i < n; i++) {
 \end{lstlisting}
 \item 
 \leavevmode
-\begin{lstlisting}[language=C++, numbers=none]
+\begin{lstlisting}[language=C++]
 int x = 0;
 for (int i = 0; i < n; i++) {
     for (int j = 0; j < i; j++) {
@@ -209,7 +209,7 @@ for (int i = 0; i < n; i++) {
 \end{lstlisting}
 \item 
 \leavevmode
-\begin{lstlisting}[language=C++, numbers=none]
+\begin{lstlisting}[language=C++]
 int x = 0;
 for (int i = 1; i <= n; i *= 2) {
     x++;
@@ -217,7 +217,7 @@ for (int i = 1; i <= n; i *= 2) {
 \end{lstlisting}
 \item 
 \leavevmode
-\begin{lstlisting}[language=C++, numbers=none]
+\begin{lstlisting}[language=C++]
 int x = 0;
 for (int i = 0; i < n; i++) {
     x += 2;
@@ -226,7 +226,7 @@ for (int i = 0; i < n; i++) {
 \end{lstlisting}
 \item 
 \leavevmode
-\begin{lstlisting}[language=C++, numbers=none]
+\begin{lstlisting}[language=C++]
 int T[n];
 int sum = 0;
 
@@ -237,7 +237,7 @@ for (int i = 0; i < n; i++) {
 \end{lstlisting}
 \item 
 \leavevmode 
-\begin{lstlisting}[language=C++, numbers=none]
+\begin{lstlisting}[language=C++]
 int A[n];
 int B[n];
 int C[n];
@@ -250,7 +250,7 @@ for (int i = 0; i < n; i++) {
 \end{lstlisting}
 \item 
 \leavevmode
-\begin{lstlisting}[language=C++, numbers=none]
+\begin{lstlisting}[language=C++]
 int x = 0;
 
 for (int i = 0; i < n; i++) {
@@ -331,4 +331,8 @@ Uporządkuj następujące funkcje rosnąco względem porządku $\mathcal{O}$.
     \item $2^{2^n}$
     \item $2^{n^2}$
 \end{enumerate}
+\end{theorytask}
+
+\begin{theorytask}[]
+Pokaż, że dla dowolnych $a,b>0$, $a,b\ne 1$ mamy $\mathcal{O}(\log_a(n))=\mathcal{O}(\log_b(n))$.
 \end{theorytask}

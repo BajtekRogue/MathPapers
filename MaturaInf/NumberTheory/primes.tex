@@ -1,0 +1,133 @@
+\needspace{12cm}
+
+\section{Liczby Pierwsze}
+
+\begin{infonote}[Liczby Pierwsze i Złożone]
+Liczbę całkowitą $p > 1$ nazywamy \textbf{pierwszą}, jeśli jej jedynymi dodatnimi dzielnikami są $1$ i $p$. Liczbę całkowitą większą od $1$, która nie jest pierwsza, nazywamy \textbf{złożoną}.
+Liczby $0$ i $1$ nie są ani pierwsze, ani złożone.
+Każdą liczbę całkowitą $n > 1$ można zapisać jako iloczyn liczb pierwszych, i to na dokładnie jeden sposób (z dokładnością do kolejności czynników).
+\end{infonote}
+
+\begin{infonote}[Test Pierwszości]
+Jeżeli $n = a \cdot b$ oraz $1 < a \le b$, to $a \cdot a \le a \cdot b = n$, więc $a \le \sqrt{n}$. 
+Zatem liczba złożona ma dzielnik nie większy niż $\sqrt{n}$ i wystarczy sprawdzić tylko takie dzielniki.
+Dodatkowo możemy sprawdzić parzystość liczby i sprawdzać tylko dzielniki nieparzyste.
+\begin{lstlisting}[language=C++]
+bool isPrime(int n) {
+    if (n <= 1) {
+        return false;
+    }
+    if (n == 2) {
+        return true;
+    }
+    if (n % 2 == 0) {
+        return false;
+    }
+    for (int i = 3; i * i <= n; i = i + 2) {
+        if (n % i == 0) {
+            return false;
+        }
+    }
+    return true;
+}
+\end{lstlisting}
+Złożoność czasowa to $\mathcal{O}(\sqrt{n})$, a pamięciowa $\mathcal{O}(1)$.
+Warunek \texttt{i * i <= n} pozwala uniknąć liczenia pierwiastka i błędów zaokrągleń. 
+Dla $n$ bliskich największej wartości typu \texttt{int} należy użyć typu \texttt{long long}.
+\end{infonote}
+
+\begin{infonote}[Rozkład na Czynniki Pierwsze]
+Dzielimy $n$ przez kolejne liczby $i = 2, 3, \ldots$, tak długo jak się da.
+Każdy znaleziony w ten sposób dzielnik jest liczbą pierwszą, ponieważ mniejsze czynniki zostały już usunięte.
+\begin{lstlisting}[language=C++]
+void factorize(int n) {
+    for (int i = 2; i * i <= n; i++) {
+        while (n % i == 0) {
+            cout << i << " ";
+            n = n / i;
+        }
+    }
+    if (n > 1) {
+        cout << n;
+    }
+}
+\end{lstlisting}
+Jeżeli po zakończeniu pętli $n > 1$, to pozostała liczba jest ostatnim czynnikiem pierwszym. 
+Złożoność czasowa to w najgorszym przypadku $\mathcal{O}(\sqrt{n})$.
+\end{infonote}
+
+\begin{infonote}[Sito Eratostenesa]
+Jeżeli chcemy znaleźć wszystkie liczby pierwsze nie większe niż $N$, nie sprawdzamy każdej osobno. 
+Zakładamy, że wszystkie liczby od $2$ są pierwsze, a następnie dla każdej liczby pierwszej $i$ wykreślamy jej wielokrotności.
+\begin{lstlisting}[language=C++]
+int N = 1000000;
+bool prime[N + 1];
+
+void sieve() {
+    for (int i = 2; i <= N; i++) {
+        prime[i] = true;
+    }
+    for (int i = 2; i * i <= N; i++) {
+        if (prime[i]) {
+            for (int j = i * i; j <= N; j = j + i) {
+                prime[j] = false;
+            }
+        }
+    }
+}
+\end{lstlisting}
+Wykreślanie możemy zacząć od $i \cdot i$, ponieważ mniejsze wielokrotności liczby $i$ mają mniejszy dzielnik pierwszy i zostały już wykreślone. Tablica globalna jest na początku wypełniona wartościami \texttt{false}, więc \texttt{prime[0]} i \texttt{prime[1]} nie wymagają ustawiania.
+Złożoność czasowa to $\mathcal{O}(N \log(\log N))$, a pamięciowa $\mathcal{O}(N)$.
+
+Który Algorytm Wybrać?
+\begin{itemize}
+    \item Sprawdzamy jedną lub kilka liczb -- test pierwszości, $\mathcal{O}(\sqrt{n})$ na każdą.
+    \item Sprawdzamy bardzo wiele liczb nie większych niż $N$ -- najpierw sito, potem każde sprawdzenie to odczyt z tablicy, $\mathcal{O}(1)$.
+\end{itemize}
+\end{infonote}
+
+\begin{theorytask}[]
+Uzupełnij luki w algorytmie sita Eratostenesa, który dla $N > 1$ wyznacza tablicę \texttt{S[1..N]} taką, że \texttt{S[i]} jest prawdą wtedy i tylko wtedy, gdy $i$ jest liczbą pierwszą.
+\begin{tabbing}
+\quad\=\quad\=\quad\=\kill
+$S[1] \leftarrow$ FAŁSZ\\
+dla $i = 2, 3, \ldots, N$\\
+\> $S[i] \leftarrow$ PRAWDA\\
+dla $i = 2, 3, \ldots$, \underline{\hspace{2cm}}\\
+\> jeżeli $S[i] =$ \underline{\hspace{2cm}}\\
+\> \> $j \leftarrow$ \underline{\hspace{2cm}}\\
+\> \> dopóki $j \le N$ wykonuj\\
+\> \> \> $S[j] \leftarrow$ \underline{\hspace{2cm}}\\
+\> \> \> $j \leftarrow$ \underline{\hspace{2cm}}
+\end{tabbing}
+\end{theorytask}
+
+\begin{practicetask}[]
+Napisz program, który wczyta liczby $2 \le a \le b \le 10^6$ i obliczy, ile liczb pierwszych znajduje się w przedziale $[a, b]$.
+\end{practicetask}
+
+\begin{practicetask}[]
+Liczby pierwsze $p$ i $p+2$ nazywamy bliźniaczymi. 
+Napisz program, który wypisze wszystkie pary liczb bliźniaczych nie większych niż $10\,000$.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który dla parzystej liczby $4 \le n \le 10^6$ obliczy, na ile sposobów można ją przedstawić jako sumę dwóch liczb pierwszych. 
+Rozkłady różniące się tylko kolejnością składników uznajemy za takie same.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz funkcję, która dla liczby $n > 1$ zwraca liczbę jej różnych dzielników pierwszych.
+\end{practicetask}
+
+\begin{practicetask}[]
+W pliku \href{https://raw.githubusercontent.com/BajtekRogue/MathPapers/main/MaturaInf/data/numbers2.txt}
+     {numbers2.txt} znajduje się $1000$ liczb całkowitych z przedziału $[2, 10^6]$, każda w osobnym wierszu.
+Napisz program, który odpowie na poniższe pytania.
+\begin{enumerate}[label=\alph*)]
+    \item Ile liczb w pliku to liczby pierwsze?
+    \item Ile liczb jest iloczynem dokładnie dwóch liczb pierwszych (niekoniecznie różnych)?
+    \item Jaka jest największa liczba pierwsza w pliku, której zapis czytany od tyłu również jest liczbą pierwszą?
+    \item Jaką długość ma najdłuższy ciąg kolejnych liczb złożonych w pliku?
+\end{enumerate}
+\end{practicetask}

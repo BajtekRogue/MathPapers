@@ -13,7 +13,7 @@ Iloraz $q$ oznaczamy jako $a \;\mathrm{div}\; n$, natomiast resztę $r$ oznaczam
 W matematyce reszta $r$ jest zawsze nieujemna ($0 \le r < n$). 
 Natomiast w języku C++ operator \texttt{\%} dla ujemnej dzielnej zwraca wynik ujemny (np. \texttt{-7 \% 5} daje \texttt{-2} zamiast matematycznego $3$). 
 Aby zawsze uzyskać poprawny matematycznie wynik stosujemy wzór:
-\begin{lstlisting}[language=C++, numbers=none]
+\begin{lstlisting}[language=C++]
 int mod(int a, int n) {
     return (a % n + n) % n;
 }
@@ -35,7 +35,7 @@ Oblicz $a \;\mathrm{div}\; n$ oraz $a \bmod n$ dla następujących par liczb:
     \item $a = -1, \quad n = 11$
     \item $a = 56, \quad n = 1$
     \item $a = -18, \quad n = 6$
-    \item $a = 0, \quad b = 7$
+    \item $a = 0, \quad n = 7$
 \end{enumerate}
 \end{theorytask}
 
@@ -47,11 +47,6 @@ Wiedząc, że $a \bmod 7 = 4$ oraz $b \bmod 7 = 6$, oblicz:
     \item $(a \cdot b) \bmod 7$
     \item $(a^2 + 2b) \bmod 7$
 \end{enumerate}
-\end{theorytask}
-
-\begin{theorytask}[]
-Wiadomo, że $13 \mid (3x + 2y)$ oraz $13 \mid (4x + 5y)$ dla pewnych liczb całkowitych $x, y \in \mathbb{Z}$. 
-Uzasadnij, że $13 \mid x$ oraz $13 \mid y$.
 \end{theorytask}
 
 \begin{theorytask}[]
@@ -72,3 +67,79 @@ Oblicz:
     \item $17^{55} \bmod 9$
 \end{enumerate}
 \end{theorytask}
+
+\begin{infonote}[Szybkie Potęgowanie]
+Obliczając $a^n$ przez kolejne mnożenia przez $a$, wykonujemy $\mathcal{O}(n)$ operacji. 
+Można to zrobić znacznie szybciej, korzystając z zależności:
+\[
+    a^n = \begin{cases}
+        1 & \text{gdy } n = 0, \\
+        \left(a^{n \,\mathrm{div}\, 2}\right)^2 & \text{gdy } n > 0 \text{ jest parzyste}, \\
+        \left(a^{n \,\mathrm{div}\, 2}\right)^2 \cdot a & \text{gdy } n \text{ jest nieparzyste}.
+    \end{cases}
+\]
+\begin{lstlisting}[language=C++]
+long long power(long long a, int n) {
+    if (n == 0) {
+        return 1;
+    }
+    long long x = power(a, n / 2);
+    if (n % 2 == 0) {
+        return x * x;
+    }
+    return x * x * a;
+}
+\end{lstlisting}
+Ważne, aby wynik wywołania zapisać w zmiennej. 
+Napisanie \texttt{power(a, n / 2) * power(a, n / 2)} daje dwa wywołania i złożoność $\mathcal{O}(n)$.
+W wersji iteracyjnej przeglądamy kolejne bity wykładnika, zaczynając od najmniej znaczącego. Zmienna \texttt{a} przyjmuje kolejno wartości $a, a^2, a^4, a^8, \ldots$
+\begin{lstlisting}[language=C++]
+long long power(long long a, int n) {
+    long long result = 1;
+    while (n > 0) {
+        if (n % 2 == 1) {
+            result = result * a;
+        }
+        a = a * a;
+        n = n / 2;
+    }
+    return result;
+}
+\end{lstlisting}
+Obie wersje mają złożoność czasową $\mathcal{O}(\log n)$. Potęgi rosną bardzo szybko, więc nawet typ \texttt{long long} łatwo przepełnić.
+Często nie interesuje nas wartość $a^n$ lecz $a^n \bmod m$.
+Korzystając z własności modulo przy obliczaniu $a^n \bmod m$ możemy brać resztę po każdym mnożeniu i liczby nigdy nie stają się duże.
+\begin{lstlisting}[language=C++]
+long long powerMod(long long a, int n, long long m) {
+    long long result = 1 % m;
+    a = a % m;
+    while (n > 0) {
+        if (n % 2 == 1) {
+            result = (result * a) % m;
+        }
+        a = (a * a) % m;
+        n = n / 2;
+    }
+    return result;
+}
+\end{lstlisting}
+Złożoność czasowa to również $\mathcal{O}(\log n)$, a pamięciowa $\mathcal{O}(1)$. 
+\end{infonote}
+
+\begin{theorytask}[]
+Prześledź działanie iteracyjnego algorytmu szybkiego potęgowania modulo dla $a = 3$, $n = 45$, $m = 11$. 
+Dla każdego obiegu pętli podaj wartości zmiennych \texttt{n}, \texttt{a} i \texttt{result}.
+\end{theorytask}
+
+\begin{theorytask}[]
+Ile mnożeń wykona iteracyjny algorytm szybkiego potęgowania dla $n = 16$, $n = 31$ i $n = 100$? 
+Dla jakiego $n < 128$ liczba mnożeń jest największa?
+\end{theorytask}
+
+\begin{practicetask}[]
+Napisz program, który obliczy trzy ostatnie cyfry liczby $a^n$, gdzie $1 \le a, n \le 10^9$.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który dla liczb $a$, $b$ i $m \le 10^6$ sprawdzi, czy istnieje $x \in \{0, 1, \ldots, m-1\}$ takie, że $a^x \bmod m = b$.
+\end{practicetask}

@@ -1,0 +1,358 @@
+\needspace{12cm}
+
+\section{Rekurencja}
+
+\begin{infonote}[Czym jest Rekurencja]
+Funkcja rekurencyjna to funkcja, która wywołuje samą siebie. Rozwiązuje ona problem, sprowadzając go do mniejszego problemu tego samego rodzaju. Każda taka funkcja musi mieć:
+\begin{itemize}
+    \item \textbf{warunek brzegowy} -- przypadek, dla którego znamy wynik od razu,
+    \item \textbf{krok rekurencyjny} -- wywołanie samej siebie z argumentem bliższym warunkowi brzegowemu.
+\end{itemize}
+Przykładem jest silnia:
+\[
+    n! = \begin{cases} 1 & \text{gdy } n = 0, \\ n \cdot (n-1)! & \text{gdy } n > 0. \end{cases}
+\]
+\begin{lstlisting}[language=C++]
+int factorial(int n) {
+    if (n == 0) {
+        return 1;
+    }
+    return n * factorial(n - 1);
+}
+\end{lstlisting}
+Bez warunku brzegowego (lub gdy nigdy do niego nie dojdziemy) funkcja wywołuje się tak długo, aż zabraknie pamięci i program zakończy się błędem.
+\end{infonote}
+
+\begin{infonote}[Rekurencja w Komputerze]
+Każde wywołanie funkcji ma własne kopie parametrów i zmiennych lokalnych. Wywołania, które jeszcze się nie zakończyły, czekają na stosie wywołań. 
+Jako pierwsze kończy się to, które zostało wywołane jako ostatnie.
+Obliczanie \texttt{factorial(3)} przebiega w dwóch etapach. Najpierw schodzimy do warunku brzegowego:
+\[
+    3! = 3 \cdot 2!, \qquad 2! = 2 \cdot 1!, \qquad 1! = 1 \cdot 0!, \qquad 0! = 1.
+\]
+Następnie wracamy, podstawiając obliczone wyniki:
+\[
+    1! = 1 \cdot 1 = 1, \qquad 2! = 2 \cdot 1 = 2, \qquad 3! = 3 \cdot 2 = 6.
+\]
+To, czy instrukcja stoi przed wywołaniem rekurencyjnym, czy po nim, zmienia kolejność jej wykonania.
+\begin{lstlisting}[language=C++]
+void countDown(int n) {
+    if (n == 0) {
+        return;
+    }
+    cout << n << " ";
+    countDown(n - 1);
+}
+
+void countUp(int n) {
+    if (n == 0) {
+        return;
+    }
+    countUp(n - 1);
+    cout << n << " ";
+}
+\end{lstlisting}
+Dla $n=4$ pierwsza funkcja wypisze \texttt{4 3 2 1}, a druga \texttt{1 2 3 4}.
+Jeżeli funkcja wywołuje siebie więcej niż raz, jej wywołania tworzą drzewo. Przykładem jest ciąg Fibonacciego:
+\[
+    F_0 = 0, \qquad F_1 = 1, \qquad F_n = F_{n-1} + F_{n-2} \text{ dla } n \ge 2.
+\]
+\begin{lstlisting}[language=C++]
+int fib(int n) {
+    if (n == 0) {
+        return 0;
+    }
+    if (n == 1) {
+        return 1;
+    }
+    return fib(n - 1) + fib(n - 2);
+}
+\end{lstlisting}
+Drzewo wywołań dla \texttt{fib(4)}:
+\begin{center}
+\begin{tabular}{cccccccc}
+\multicolumn{8}{c}{\texttt{fib(4)}} \\[4pt]
+\multicolumn{5}{c}{\texttt{fib(3)}} & \multicolumn{3}{c}{\texttt{fib(2)}} \\[4pt]
+\multicolumn{3}{c}{\texttt{fib(2)}} & \multicolumn{2}{c}{\texttt{fib(1)}} & \multicolumn{2}{c}{\texttt{fib(1)}} & \texttt{fib(0)} \\[4pt]
+\texttt{fib(1)} & \multicolumn{2}{c}{\texttt{fib(0)}} & & & & &
+\end{tabular}
+\end{center}
+Łącznie jest $9$ wywołań, a \texttt{fib(2)} liczymy dwukrotnie. Dla większych $n$ powtórzeń jest tak dużo, że złożoność czasowa staje się wykładnicza.
+Powtórnych obliczeń można uniknąć, zapisując już obliczone wyniki w tablicy. Wartość $-1$ oznacza, że wyniku jeszcze nie znamy.
+\begin{lstlisting}
+int memo[100];
+
+int fib(int n) {
+    if (n <= 1) {
+        return n;
+    }
+    if (memo[n] != -1) {
+        return memo[n];
+    }
+    memo[n] = fib(n - 1) + fib(n - 2);
+    return memo[n];
+}
+
+int main() {
+    for (int i = 0; i < 100; i++) {
+        memo[i] = -1;
+    }
+    cout << fib(40) << endl;
+}
+\end{lstlisting}
+Każdą wartość obliczamy tylko raz, więc złożoność czasowa to $\mathcal{O}(n)$.
+\end{infonote}
+
+\begin{infonote}[Rekurencja a Iteracja]
+Każdą rekurencję można zastąpić pętlą, czasem z pomocą dodatkowej tablicy pełniącej rolę stosu. 
+Gdy funkcja wywołuje się tylko raz, zwykle jest to proste.
+\begin{lstlisting}[language=C++]
+// rekurencyjnie
+int digitSum(int n) {
+    if (n == 0) {
+        return 0;
+    }
+    return n % 10 + digitSum(n / 10);
+}
+
+// iteracyjnie
+int digitSumLoop(int n) {
+    int result = 0;
+    while (n > 0) {
+        result = result + n % 10;
+        n = n / 10;
+    }
+    return result;
+}
+\end{lstlisting}
+Warunek brzegowy zamienia się w warunek zakończenia pętli, a wynik zbieramy w dodatkowej zmiennej. Jeśli po powrocie z wywołania cyfry są składane w określonej kolejności, w pętli często potrzebny jest dodatkowo mnożnik ($1, 10, 100, \ldots$).
+\end{infonote}
+
+\begin{theorytask}[]
+Dana jest funkcja:
+\begin{lstlisting}[language=C++]
+int F(int n) {
+    if (n == 0) {
+        return 0;
+    }
+    return F(n / 2) + n % 2;
+}
+\end{lstlisting}
+\begin{enumerate}[label=\alph*)]
+    \item Oblicz $F(13)$, $F(64)$ i $F(255)$ oraz podaj liczbę wywołań funkcji w każdym przypadku.
+    \item Co oblicza funkcja $F$?
+    \item Podaj najmniejszą i największą liczbę $n < 100$, dla której $F(n)=3$.
+\end{enumerate}
+\end{theorytask}
+
+\begin{theorytask}[]
+Dana jest funkcja:
+\begin{lstlisting}[language=C++]
+int G(int x, int p) {
+    if (x == 0) {
+        return 0;
+    }
+    int c = x % p;
+    if (c % 2 == 0) {
+        return G(x / p, p) + c;
+    }
+    else {
+        return G(x / p, p) - 1;
+    }
+}    
+\end{lstlisting}
+Uzupełnij tabelę.
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+$x$ & $p$ & $G(x,p)$ & liczba wywołań \\ \hline
+$58$ & $3$ & & \\ \hline
+$200$ & $5$ & & \\ \hline
+$1000$ & $7$ & & \\ \hline
+\end{tabular}
+\end{center}
+\end{theorytask}
+
+\begin{theorytask}[]
+Dane są dwie funkcje:
+\begin{lstlisting}[language=C++]
+void A(int n) {
+    if (n > 0) {
+        cout << n % 3 << endl;
+        A(n / 3);
+    }
+}
+
+void B(int n) {
+    if (n > 0) {
+        B(n / 3);
+        cout << n % 3 << endl; 
+    }
+} 
+\end{lstlisting}
+\begin{enumerate}[label=\alph*)]
+    \item Co wypiszą $A(47)$ i $B(47)$?
+    \item Która z funkcji wypisuje zapis liczby $n$ w systemie trójkowym?
+\end{enumerate}
+\end{theorytask}
+
+\begin{theorytask}[]
+Dana jest funkcja:
+\begin{lstlisting}[language=C++]
+int M(int x, int y) {
+    if (y == 1) {
+        return x;
+    }
+    int z = M(x, y / 2);
+    if (y % 2 == 0) {
+        return z + z;
+    }
+    else {
+        return z + z + x;
+    }
+}
+\end{lstlisting}
+\begin{enumerate}[label=\alph*)]
+    \item Co oblicza funkcja $M$?
+    \item Ile dodawań zostanie wykonanych dla $M(7, 20)$, $M(3, 31)$ i $M(5, 64)$?
+    \item Dla jakiej liczby $y < 64$ liczba dodawań jest największa?
+\end{enumerate}
+\end{theorytask}
+
+\begin{theorytask}[]
+Dana jest funkcja:
+\begin{lstlisting}[language=C++]
+int H(int n) {
+    if (n <= 2) {
+        return 1;
+    }
+    else {
+        return H(n - 1) + 2 * H(n - 2);
+    }
+}
+\end{lstlisting}
+\begin{enumerate}[label=\alph*)]
+    \item Narysuj drzewo wywołań dla $H(6)$.
+    \item Oblicz $H(6)$ i podaj łączną liczbę wywołań.
+    \item Ile razy zostanie obliczona wartość $H(2)$?
+\end{enumerate}
+\end{theorytask}
+
+\begin{theorytask}[]
+Dana jest funkcja:
+\begin{lstlisting}[language=C++]
+int R(int n) {
+    if (n < 10) {
+        return n;
+    }
+    else {
+        return R(n / 100) * 10 + n % 10;
+    }
+}
+\end{lstlisting}
+\begin{enumerate}[label=\alph*)]
+    \item Oblicz $R(1234567)$ i $R(908172)$.
+    \item Ile wywołań wykona funkcja dla liczby $k$-cyfrowej?
+    \item Zapisz funkcję nierekurencyjną, która daje te same wyniki co $R$. Nie używaj napisów ani tablic.
+\end{enumerate}
+\end{theorytask}
+
+\begin{practicetask}[]
+Napisz funkcję rekurencyjną, która oblicza sumę $1^2 + 2^2 + \cdots + n^2$.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz funkcję rekurencyjną, która oblicza liczbę cyfr liczby całkowitej $n \ge 0$.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz funkcję rekurencyjną, która zwraca największą cyfrę liczby $n \ge 0$.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz funkcję rekurencyjną, która wypisuje zapis liczby $n \ge 0$ w systemie o podstawie $5$. 
+Nie używaj pętli, tablic ani napisów.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz funkcję rekurencyjną, która sprawdza, czy napis jest palindromem.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz funkcje rekurencyjne, które dla tablicy o $n$ elementach obliczają:
+\begin{enumerate}[label=\alph*)]
+    \item sumę elementów,
+    \item największy element,
+    \item liczbę wystąpień wartości $x$.
+\end{enumerate}
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz funkcję rekurencyjną, która odwraca kolejność elementów tablicy bez użycia drugiej tablicy.
+\end{practicetask}
+
+\begin{practicetask}
+Ciąg Fibonacciego definiujemy: $F_0 = 0, \quad F_1=1, \quad F_{n}=F_{n-1}+F_{n-2}$ dla $n\ge 2$.
+Napisz funkcje iteracyjną obliczającą $F_n$ używającą $\mathcal{O}(1)$ pamięci.
+\end{practicetask}
+
+\begin{practicetask}[]
+Przepisz poniższą funkcję na wersję iteracyjną o złożoności czasowej $\mathcal{O}(n)$ i pamięciowej $\mathcal{O}(1)$.
+\begin{lstlisting}
+int X(int n) {
+    if (n <= 2) {
+        return 1;
+    }
+    return 5 * X(n - 1) - X(n - 2) - 4 * X(n - 3);
+}
+\end{lstlisting}
+\end{practicetask}
+
+\begin{practicetask}[]
+Przepisz poniższą funkcję na wersję iteracyjną.
+\begin{lstlisting}
+int Y(int n) {
+    if (n <= 0) {
+        return 0;
+    }
+    return n + Y(n - 2);
+}
+\end{lstlisting}
+\end{practicetask}
+
+\begin{practicetask}[]
+Przepisz poniższą funkcję na wersję iteracyjną. 
+Pierwsze wywołanie to \texttt{Z(n, 0)}.
+\begin{lstlisting}
+int Z(int n, int acc) {
+    if (n == 0) {
+        return acc;
+    }
+    return Z(n / 10, acc * 10 + n % 10);
+}
+\end{lstlisting}
+\end{practicetask}
+
+\begin{practicetask}[]
+Przepisz poniższą funkcję na wersję iteracyjną z wykorzystaniem tablicy. 
+Załóż, że $0 \le n \le 1000$.
+\begin{lstlisting}
+int W(int n) {
+    if (n == 0) {
+        return 1;
+    }
+    return (W(n / 2) + W(n / 3)) % 1000;
+}
+\end{lstlisting}
+\end{practicetask}
+
+\begin{practicetask}[]
+Po schodach o $n$ stopniach można wchodzić, pokonując w jednym kroku $1$, $2$ lub $3$ stopnie. 
+Napisz funkcje rekurencyjną a następnie iteracyjną (stosując spamiętywanie), które obliczą, na ile sposobów można wejść na szczyt.
+\end{practicetask}
+
+\begin{practicetask}[]
+Dana jest tablica $n$ dodatnich liczb całkowitych oraz liczba $s$. 
+Napisz funkcję rekurencyjną, która sprawdzi, czy można wybrać z tablicy elementy o sumie równej $s$. 
+Każdy element można wybrać co najwyżej raz.
+\end{practicetask}

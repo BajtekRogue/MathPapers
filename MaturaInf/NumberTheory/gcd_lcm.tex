@@ -1,0 +1,80 @@
+\needspace{12cm}
+
+\section{Algorytm Euklidesa}
+
+\begin{infonote}[NWD i NWW]
+\textbf{Największym wspólnym dzielnikiem} liczb całkowitych $a$ i $b$, z których co najmniej jedna jest różna od zera, nazywamy największą dodatnią liczbę całkowitą, która dzieli zarówno $a$, jak i $b$. 
+Oznaczamy go $\mathrm{NWD}(a,b)$.
+
+\textbf{Najmniejszą wspólną wielokrotnością} dodatnich liczb całkowitych $a$ i $b$ nazywamy najmniejszą dodatnią liczbę całkowitą, która jest podzielna zarówno przez $a$, jak i przez $b$. 
+Oznaczamy ją $\mathrm{NWW}(a,b)$.
+Na przykład $\mathrm{NWD}(12,18)=6$ oraz $\mathrm{NWW}(12,18)=36$. 
+Dla $a>0$ zachodzi $\mathrm{NWD}(a,0)=a$.
+
+Jeśli $\mathrm{NWD}(a,b)=1$, to liczby $a$ i $b$ nazywamy \textbf{względnie pierwszymi}.
+
+Dla dodatnich liczb całkowitych $a,b$ zachodzi:
+\[
+    \mathrm{NWD}(a,b) \cdot \mathrm{NWW}(a,b) = a \cdot b.
+\]
+\end{infonote}
+
+\begin{infonote}[Algorytm Euklidesa]
+Algorytm opiera się na zależności
+\[
+    \mathrm{NWD}(a,b) = \mathrm{NWD}(b, a \bmod b) \quad \text{dla } b > 0.
+\]
+Wynika ona z tego, że $a = q \cdot b + r$, więc liczby $a$ i $b$ mają te same wspólne dzielniki co liczby $b$ i $r$. Zastępujemy parę $(a,b)$ parą $(b, a \bmod b)$ tak długo, aż druga liczba będzie równa $0$. Wtedy pierwsza liczba jest szukanym NWD.
+
+Przykład dla $a=252$, $b=105$:
+\[
+    (252,105) \to (105,42) \to (42,21) \to (21,0),
+\]
+więc $\mathrm{NWD}(252,105)=21$.
+
+\textbf{Wersja rekurencyjna:}
+\begin{lstlisting}
+int gcd(int a, int b) {
+    if (b == 0) {
+        return a;
+    }
+    return gcd(b, a % b);
+}
+\end{lstlisting}
+\textbf{Wersja iteracyjna:}
+\begin{lstlisting}
+int gcd(int a, int b) {
+    while (b != 0) {
+        int r = a % b;
+        a = b;
+        b = r;
+    }
+    return a;
+}
+\end{lstlisting}
+Zakładamy, że $a,b \ge 0$. Jeśli $a<b$, to pierwszy krok sam zamieni liczby miejscami. Złożoność czasowa to $\mathcal{O}(\log(\min\{a,b\}))$.
+\end{infonote}
+
+\begin{infonote}[Obliczanie NWW]
+Korzystając ze wzoru na iloczyn NWD i NWW, otrzymujemy:
+\begin{lstlisting}
+int lcm(int a, int b) {
+    return a / gcd(a, b) * b;
+}
+\end{lstlisting}
+Najpierw dzielimy, a potem mnożymy, aby zmniejszyć ryzyko przepełnienia.
+\end{infonote}
+
+\begin{theorytask}[]
+Za pomocą algorytmu Euklidesa oblicz NWD oraz NWW podanych par liczb. Zapisz wszystkie kolejne kroki.
+\begin{enumerate}[label=\alph*)]
+    \item $84$ i $36$
+    \item $270$ i $192$
+    \item $1071$ i $462$
+    \item $144$ i $89$
+\end{enumerate}
+\end{theorytask}
+
+\begin{theorytask}[]
+Wiadomo, że $\mathrm{NWD}(a,b)=12$ oraz $\mathrm{NWW}(a,b)=360$, gdzie $a<b$. Wyznacz wszystkie takie pary $(a,b)$.
+\end{theorytask}

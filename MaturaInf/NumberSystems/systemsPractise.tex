@@ -1,0 +1,98 @@
+\needspace{20cm}
+\section{Część Praktyczna}
+
+\begin{infonote}[Algorytmy Zamiany Między Systemami]
+W systemach o podstawie większej niż $10$ cyframi są też litery, dlatego liczbę w systemie o podstawie $\beta$ wygodnie przechowywać jako \texttt{string}. Potrzebujemy dwóch funkcji: zamiany znaku na wartość cyfry i odwrotnie. Korzystamy z kodów ASCII.
+\begin{lstlisting}
+int value(char c) {
+    if (c >= '0' && c <= '9') {
+        return c - '0';
+    }
+    return c - 'A' + 10; // wielkie litery A-Z
+}
+
+char digit(int w) {
+    if (w < 10) {
+        return '0' + w;
+    }
+    return 'A' + (w - 10);
+}
+\end{lstlisting}
+Aby zamienić z systemu o podstawie $\beta$ na dziesiętny nie musimy liczyć potęg. 
+Przeglądamy cyfry od lewej strony i dla każdej mnożymy dotychczasowy wynik przez $\beta$, a następnie dodajemy cyfrę. 
+Dla $(1011)_2$ kolejne wartości wyniku to:
+\[
+    0 \to 1 \to 2 \to 5 \to 11.
+\]
+\begin{lstlisting}
+int toDecimal(string s, int b) {
+    int result = 0;
+    for (int i = 0; i < s.length(); i++) {
+        result = result * b + value(s[i]);
+    }
+    return result;
+}
+\end{lstlisting}
+Złożoność czasowa to $O(k)$, gdzie $k$ jest liczbą cyfr napisu \texttt{s}.
+Z dziesiętnego na system o podstawie $\beta$ bierzemy resztę z dzielenia przez $\beta$, a potem dzielimy liczbę przez $\beta$. 
+Cyfry powstają od końca, dlatego każdą nową dopisujemy \textbf{z przodu} napisu. 
+Liczbę $0$ trzeba obsłużyć osobno.
+\begin{lstlisting}
+string fromDecimal(int n, int b) {
+    if (n == 0) {
+        return "0";
+    }
+    string result = "";
+    while (n > 0) {
+        result = digit(n % b) + result;
+        n = n / b;
+    }
+    return result;
+}
+\end{lstlisting}
+Pętla wykonuje się tyle razy, ile cyfr ma wynik, czyli $O(\log_\beta (n))$ razy.
+\end{infonote}
+
+\begin{practicetask}[]
+Napisz program, który wczyta nieujemną liczbę całkowitą $n$ i wypisze jej zapis binarny.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wczyta zapis binarny liczby (jako napis) i wypisze jej wartość dziesiętną.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który dla liczby $n \ge 0$ i podstawy $2 \le b \le 16$ zwraca zapis liczby $n$ w systemie o podstawie $b$.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz funkcję, która dla zapisu liczby $s$ i podstawy $2 \le b \le 16$ zwraca jej wartość dziesiętną. 
+Jeśli napis zawiera znak, który nie jest cyfrą systemu o podstawie $b$, funkcja zwraca $-1$.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wczyta zapis liczby $s$ oraz podstawy $p$ i $q$ ($2 \le p,q \le 16$), a następnie wypisze zapis tej liczby w systemie o podstawie $q$. Napis $s$ jest zapisem w systemie o podstawie $p$.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który dla liczby $n>0$ i podstawy $2 \le b \le 10$ obliczy sumę cyfr oraz liczbę cyfr zapisu $n$ w systemie o podstawie $b$ nie używając napisów ani tablic.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który dla liczby $n>0$ znajdzie najmniejszą podstawę $b \ge 2$, dla której zapis $n$ w systemie o podstawie $b$ jest palindromem. 
+Nie ograniczaj podstawy do $16$ -- porównuj cyfry jako liczby, przechowując je w tablicy.
+\end{practicetask}
+
+\begin{practicetask}[]
+W pliku \href{https://raw.githubusercontent.com/BajtekRogue/MathPapers/main/MaturaInf/data/dane3.txt}
+     {dane3.txt} znajduje się $1000$ wierszy. 
+Każdy wiersz zawiera zapis liczby oraz podstawę systemu $b$ ($2 \le b \le 16$), w którym ta liczba jest zapisana. 
+Wartości wszystkich liczb są dodatnie i nie większe niż $1\,000\,000$.
+Napisz program, który znajdzie odpowiedzi na poniższe pytania i zapisze je do pliku \texttt{wyniki.txt}.
+\begin{enumerate}[label=\alph*)]
+    \item Podaj największą liczbę w pliku: jej zapis, podstawę oraz wartość dziesiętną.
+    \item Ile zapisów w pliku to palindromy?
+    \item Ile liczb ma w zapisie binarnym tyle samo zer co jedynek?
+    \item Oblicz sumę wszystkich liczb i podaj ją w systemie szesnastkowym.
+\end{enumerate}
+\end{practicetask}

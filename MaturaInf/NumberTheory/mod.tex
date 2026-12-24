@@ -1,18 +1,15 @@
 \section{Arytmetyka Modularna}
 
 \begin{infonote}[Podzielność i Reszta]
-\begin{definition}
-    Dla liczb całkowitych $a,b\in\mathbb{Z}$ mówimy, że $a$ jest podzielne przez $b$, jeśli istnieje liczba całkowita $k\in\mathbb{Z}$ taka, że $a=b\cdot k$.
-    Zapisujemy to $b\mid a$.
-\end{definition}
+Dla liczb całkowitych $a,b\in\mathbb{Z}$ mówimy, że $a$ jest podzielne przez $b$, jeśli istnieje liczba całkowita $k\in\mathbb{Z}$ taka, że $a=b\cdot k$.
+Zapisujemy to $b\mid a$.
 
-\begin{theorem} 
-    Dla dowolnej liczby całkowitej $a \in \mathbb{Z}$ oraz dodatniej liczby całkowitej $n \in \mathbb{Z}_+$ istnieją dokładnie dwie takie liczby całkowite $q$ (iloraz) oraz $r$ (reszta), że:
-    \[
-        a = q \cdot n + r, \quad \text{gdzie } 0 \le r < n
-    \]
-    Iloraz $q$ oznaczamy jako $a \;\mathrm{div}\; n$, natomiast resztę $r$ oznaczamy jako $a \bmod n$.
-\end{theorem}
+Dla dowolnej liczby całkowitej $a \in \mathbb{Z}$ oraz dodatniej liczby całkowitej $n \in \mathbb{Z}_+$ istnieją dokładnie dwie takie liczby całkowite $q$ (iloraz) oraz $r$ (reszta), że:
+\[
+    a = q \cdot n + r, \quad \text{gdzie } 0 \le r < n
+\]
+Iloraz $q$ oznaczamy jako $a \;\mathrm{div}\; n$, natomiast resztę $r$ oznaczamy jako $a \bmod n$.
+
 W matematyce reszta $r$ jest zawsze nieujemna ($0 \le r < n$). 
 Natomiast w języku C++ operator \texttt{\%} dla ujemnej dzielnej zwraca wynik ujemny (np. \texttt{-7 \% 5} daje \texttt{-2} zamiast matematycznego $3$). 
 Aby zawsze uzyskać poprawny matematycznie wynik stosujemy wzór:
@@ -21,15 +18,12 @@ int mod(int a, int n) {
     return (a % n + n) % n;
 }
 \end{lstlisting}
-
-\begin{definition}
-    Niech $n\in\mathbb{Z}_+$.
-    Mówimy, że liczby całkowite $a$ i $b$ przystają do siebie modulo $n$, co zapisujemy jako:
-    \[
-        a \equiv b \pmod{n}
-    \]
-    wtedy i tylko wtedy, gdy dają tę samą resztę z dzielenia przez $n$. Równoważnie liczba $n$ dzieli różnicę $a - b$, czyli $n \mid (a - b)$.
-\end{definition}
+Niech $n\in\mathbb{Z}_+$.
+Mówimy, że liczby całkowite $a$ i $b$ przystają do siebie modulo $n$, co zapisujemy jako:
+\[
+    a \equiv b \pmod{n}
+\]
+wtedy i tylko wtedy, gdy dają tę samą resztę z dzielenia przez $n$. Równoważnie liczba $n$ dzieli różnicę $a - b$, czyli $n \mid (a - b)$.
 \end{infonote}
 
 \begin{theorytask}[]

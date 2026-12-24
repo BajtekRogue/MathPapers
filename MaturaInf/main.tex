@@ -12,6 +12,7 @@
 \usepackage{lmodern} 
 \usepackage{textcomp}
 \usepackage{upquote}
+\usepackage{needspace}
 \usepackage[T1]{fontenc}
 \usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
 \usepackage[polish,shorthands=off]{babel}
@@ -61,6 +62,7 @@
 {\refstepcounter{infocnt}%
  \begin{tcolorbox}[
    breakable,
+   shrink break goal=1cm,
    colback=infobg,
    colframe=infoborder,
    title=\theinfocnt. #1,
@@ -74,6 +76,7 @@
 {\refstepcounter{theorycnt}%
  \begin{tcolorbox}[
    breakable,
+   shrink break goal=1cm,
    colback=theorybg,
    colframe=theoryborder,
    title=\thetheorycnt. #1,
@@ -88,6 +91,7 @@
  \begin{tcolorbox}[
    colback=practicebg,
    breakable,
+   shrink break goal=1cm,
    colframe=practiceborder,
    title=\thepracticecnt. #1,
    fonttitle=\bfseries,
@@ -115,6 +119,7 @@
 \chapter{Algorytmika}
 \input{mod.tex}
 \input{complexity.tex}
+\input{systems.tex}
 
 
 

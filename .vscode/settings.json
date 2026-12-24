@@ -1,5 +1,8 @@
 {
     "cSpell.words": [
+        "AAABBBCCDAA",
+        "cabad",
+        "cmath",
         "cout",
         "cstdlib",
         "endl",
@@ -8,9 +11,15 @@
         "getline",
         "headery",
         "ifstream",
+        "Inicjalizacja",
+        "Inicjalizacje",
+        "Inkrementacja",
+        "Inkrementacje",
         "nullptr",
         "ofstream",
         "podnapisem",
-        "srand"
+        "silniowa",
+        "srand",
+        "Werror"
     ]
 }

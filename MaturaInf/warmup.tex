@@ -4,7 +4,7 @@
 Aby wykonać napisany program trzeba go najpierw skompilować.
 Plik o nazwie \texttt{main.cpp} kompilujemy poleceniem
 \begin{lstlisting}[numbers=none]
-g++ main.cpp -main
+g++ main.cpp -o main
 \end{lstlisting}
 Generuje to plik wykonawczy o nazwe \texttt{main}, który następnie możemy uruchomić poleceniem
 \begin{lstlisting}[numbers=none]
@@ -17,10 +17,10 @@ Możemy włączyć tę opcje flagami kompilacji
 Flagi \texttt{-Wall}, sprawi, że kompilator ostrzeże nas o potencjalnych problemach w kodzie, które zauważył.
 Natomiast \texttt{-Werror}, sprawi, że kompilator będzie traktował ostrzeżenia jako błedy.
 \begin{lstlisting}[numbers=none]
-g++ main.cpp -Wall -Werror -main
+g++ main.cpp -Wall -Werror -o main
 \end{lstlisting}
 Ponadto wygodnie jest wymusić wersję języka, możemy to zrobić flagą \texttt{-std=c++20}.
-C++ ma wersję 98, 03, 11, 14, 17, 20, 23, 26, z czego 23/26 są dość świeże nie koniecznie potrzebne jeśli nie używamy nowych funkcji, najlepiej użyc wersji 17/20.
+C++ ma wersję 98, 03, 11, 14, 17, 20, 23, 26, z czego 23/26 są dość świeże nie koniecznie potrzebne jeśli nie używamy nowych funkcji, najlepiej użyć wersji 17/20.
 Aby uruchomić program w \texttt{C++} potrzebujemy funkcji \texttt{main}, gdzie zaczyna się wykonywanie programu.
 \begin{lstlisting}[language=C++, numbers=none]
 int main() {

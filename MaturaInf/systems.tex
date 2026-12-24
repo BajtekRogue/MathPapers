@@ -1,0 +1,362 @@
+\needspace{12cm}
+
+\section{Systemy Liczbowe}
+
+\begin{infonote}[Systemy Pozycyjne]
+System pozycyjny o podstawie $\beta$ wykorzystuje $\beta$ różnych cyfr: $0,1,\ldots,\beta-1$.
+Wartość cyfry zależy od jej pozycji w zapisie liczby. Każda pozycja odpowiada kolejnej potędze podstawy systemu.
+Liczbę o cyfrach $a_k,a_{k-1},\ldots,a_1,a_0$ zapisujemy jako:
+\[
+    (a_ka_{k-1}\ldots a_1a_0)_\beta,
+\]
+a jej wartość wynosi 
+\[
+    a_0+a_1\beta^1+a_2\beta^2+\cdots+a_k\beta^k.
+\]
+Przykładowo:
+\[
+    (1001)_2=1\cdot 2^3+0\cdot 2^2+0\cdot 2^1+1\cdot 2^0=9.
+\]
+Najczęściej spotykane systemy:
+\begin{itemize}
+    \item \textbf{Binarny} ($\beta=2$) -- cyfry $0,1$.
+    \item \textbf{Dziesiętny} ($\beta=10$) -- cyfry $0,\ldots,9$.
+    \item \textbf{Szesnastkowy} ($\beta=16$) -- cyfry $0,\ldots,9$ oraz litery $A,\ldots,F$.
+\end{itemize}
+W systemie szesnastkowym litery oznaczają wartości:
+\[
+    A=10,\ B=11,\ C=12,\ D=13,\ E=14,\ F=15.
+\]
+\end{infonote}
+
+\begin{infonote}[Działania Arytmetyczne]
+Dodawanie, odejmowanie, mnożenie i dzielenie wykonujemy analogicznie jak w systemie dziesiętnym, pamiętając jednak o podstawie systemu.
+W szczególności podczas dodawania przenosimy $1$ do następnej pozycji, gdy suma cyfr osiągnie podstawę systemu.
+
+\textbf{Przykłady w systemie binarnym:}
+\[
+\begin{array}{r}
+  1011\\
++ 1101\\ \hline
+ 11000
+\end{array}
+\qquad
+\begin{array}{r}
+  11010\\
+- 01011\\ \hline
+  01111
+\end{array}
+\]
+
+\[
+\begin{array}{r}
+   1011\\
+\times 0101\\ \hline
+   1011\\
+  0000\\
+ 1011\\ \hline
+ 110111
+\end{array}
+\]
+
+\[
+(110111)_2:(101)_2=(1011)_2
+\]
+
+\textbf{Przykłady w systemie szesnastkowym:}
+\[
+(2A)_{16}+(1F)_{16}=(49)_{16}
+\]
+\[
+(5C)_{16}-(2D)_{16}=(2F)_{16}
+\]
+\[
+(1B)_{16}\cdot(4)_{16}=(6C)_{16}
+\]
+\[
+(7B)_{16}:(3)_{16}=(29)_{16}
+\]
+\end{infonote}
+
+\begin{infonote}[Konwersja z Systemu Dziesiętnego na System o Podstawie $\beta$]
+Aby zamienić liczbę dziesiętną na system o podstawie $\beta$, wykonujemy kolejne dzielenia całkowite przez $\beta$ i zapisujemy reszty z dzielenia.
+Algorytm:
+\begin{enumerate}
+    \item Podziel liczbę przez $\beta$.
+    \item Zapisz resztę z dzielenia.
+    \item Zastąp liczbę ilorazem całkowitym.
+    \item Powtarzaj, aż iloraz będzie równy $0$.
+    \item Odczytaj reszty w odwrotnej kolejności.
+\end{enumerate}
+
+\textbf{Przykład 1:} Zamień $45$ na system binarny.
+
+\[
+\begin{array}{rcl}
+45:2&=&22\quad r=1\\
+22:2&=&11\quad r=0\\
+11:2&=&5\quad r=1\\
+5:2&=&2\quad r=1\\
+2:2&=&1\quad r=0\\
+1:2&=&0\quad r=1
+\end{array}
+\]
+
+Odczytując reszty od dołu:
+\[
+(45)_{10}=(101101)_2.
+\]
+
+\textbf{Przykład 2:} Zamień $254$ na system szesnastkowy.
+
+\[
+\begin{array}{rcl}
+254:16&=&15\quad r=14=E\\
+15:16&=&0\quad r=15=F
+\end{array}
+\]
+
+Zatem:
+\[
+(254)_{10}=(FE)_{16}.
+\]
+\end{infonote}
+
+
+\begin{infonote}[Konwersja z Systemu o Podstawie $\beta$ na System Dziesiętny]
+Aby zamienić liczbę na system dziesiętny, mnożymy każdą cyfrę przez odpowiednią potęgę podstawy systemu, a następnie sumujemy otrzymane wartości.
+
+\textbf{Przykład 1:} Zamień $(110101)_2$ na system dziesiętny.
+\[
+\begin{aligned}
+(110101)_2
+&=1\cdot 2^5+1\cdot 2^4+0\cdot 2^3\\
+&\quad+1\cdot 2^2+0\cdot 2^1+1\cdot 2^0\\
+&=32+16+4+1\\
+&=53.
+\end{aligned}
+\]
+
+\textbf{Przykład 2:} Zamień $(2AF)_{16}$ na system dziesiętny.
+\[
+\begin{aligned}
+(2AF)_{16}
+&=2\cdot 16^2+10\cdot 16^1+15\cdot 16^0\\
+&=512+160+15\\
+&=687.
+\end{aligned}
+\]
+\end{infonote}
+
+\begin{theorytask}[]
+Wykonaj poniższe działania w systemie binarnym. Wynik pozostaw w systemie binarnym.
+\begin{enumerate}[label=\alph*)]
+    \item $(1011)_2+(1101)_2$
+    \item $(11010)_2-(1011)_2$
+    \item $(1011)_2\cdot(101)_2$
+    \item $(110111)_2:(101)_2$
+\end{enumerate}
+\end{theorytask}
+
+\begin{theorytask}[]
+Wykonaj poniższe działania w systemie szesnastkowym. Wynik pozostaw w systemie szesnastkowym.
+\begin{enumerate}[label=\alph*)]
+    \item $(3A)_{16}+(2F)_{16}$
+    \item $(A5)_{16}-(3B)_{16}$
+    \item $(1C)_{16}\cdot(3)_{16}$
+    \item $(E4)_{16}:(4)_{16}$
+\end{enumerate}
+\end{theorytask}
+
+\begin{theorytask}[]
+Zamień podane liczby z systemu dziesiętnego na system binarny.
+\begin{enumerate}[label=\alph*)]
+    \item $(13)_{10}$
+    \item $(42)_{10}$
+    \item $(127)_{10}$
+    \item $(255)_{10}$
+\end{enumerate}
+\end{theorytask}
+
+\begin{theorytask}[]
+Zamień podane liczby z systemu dziesiętnego na system szesnastkowy.
+\begin{enumerate}[label=\alph*)]
+    \item $(31)_{10}$
+    \item $(128)_{10}$
+    \item $(255)_{10}$
+    \item $(1024)_{10}$
+\end{enumerate}
+\end{theorytask}
+
+\begin{theorytask}[]
+Zamień podane liczby z systemu binarnego na system dziesiętny.
+\begin{enumerate}[label=\alph*)]
+    \item $(10101)_2$
+    \item $(110011)_2$
+    \item $(10101010)_2$
+    \item $(11111111)_2$
+\end{enumerate}
+\end{theorytask}
+
+\begin{theorytask}[]
+Zamień podane liczby z systemu szesnastkowego na system dziesiętny.
+\begin{enumerate}[label=\alph*)]
+    \item $(2A)_{16}$
+    \item $(7F)_{16}$
+    \item $(ABC)_{16}$
+    \item $(FF)_{16}$
+\end{enumerate}
+\end{theorytask}
+
+\begin{theorytask}[]
+Zamień podane liczby bezpośrednio między systemem binarnym a szesnastkowym.
+\begin{enumerate}[label=\alph*)]
+    \item $(10101111)_2$ na system szesnastkowy.
+    \item $(110010101011)_2$ na system szesnastkowy.
+    \item $(3D)_{16}$ na system binarny.
+    \item $(A7F)_{16}$ na system binarny.
+\end{enumerate}
+\end{theorytask}
+
+\begin{theorytask}[]
+Oblicz wartości poniższych wyrażeń. Wszystkie wyniki podaj w systemie dziesiętnym.
+\begin{enumerate}[label=\alph*)]
+    \item $(1011)_2+(A)_{16}$
+    \item $(1101)_2+(17)_{10}$
+    \item $(2F)_{16}-(1010)_2$
+    \item $(1100)_2\cdot(5)_{10}$
+    \item $(A)_{16}\cdot(11)_2$
+    \item $(100000)_2:(4)_{10}$
+    \item $(FF)_{16}+(11111111)_2$
+    \item $(1001)_2+(A)_{16}-(7)_{10}$
+\end{enumerate}
+\end{theorytask}
+
+\begin{theorytask}[]
+Oblicz wartości poniższych wyrażeń. Wszystkie wyniki podaj w systemie szesnastkowym.
+\begin{enumerate}[label=\alph*)]
+    \item $(1010)_2+(15)_{10}$
+    \item $(1111)_2\cdot(3)_{10}$
+    \item $(100000)_2-(A)_{16}$
+    \item $(20)_{10}+(10101)_2$
+    \item $(FF)_{16}:(5)_{10}$
+\end{enumerate}
+\end{theorytask}
+
+\begin{theorytask}[]
+Oblicz wartości poniższych wyrażeń. Wszystkie wyniki podaj w systemie dziesiętnym.
+\begin{enumerate}[label=\alph*)]
+    \item $(102)_3+(21)_4$
+    \item $(34)_5+(16)_7$
+    \item $(120)_3\cdot(12)_4$
+    \item $(56)_7-(24)_5$
+    \item $(2A)_{12}+(1011)_2$
+    \item $(132)_4\cdot(3)_5$
+    \item $(1001)_2:(11)_2$
+    \item $(A5)_{12}-(34)_7+(101)_2$
+    \item $(1021)_3+(31)_5$
+    \item $(213)_4\cdot(12)_3$
+    \item $(156)_7-(23)_4$
+    \item $(2A)_{12}+(10101)_2$
+    \item $(345)_6:(3)_4$
+    \item $(1111)_2+(42)_7-(20)_5$
+    \item $(100)_3\cdot(14)_5$
+    \item $(A0)_{12}-(123)_4+(31)_7$
+\end{enumerate}
+\end{theorytask}
+
+\begin{infonote}[Algorytmy Zamiany Między Systemami]
+W systemach o podstawie większej niż $10$ cyframi są też litery, dlatego liczbę w systemie o podstawie $\beta$ wygodnie przechowywać jako \texttt{string}. Potrzebujemy dwóch funkcji: zamiany znaku na wartość cyfry i odwrotnie. Korzystamy z kodów ASCII.
+\begin{lstlisting}
+int value(char c) {
+    if (c >= '0' && c <= '9') {
+        return c - '0';
+    }
+    return c - 'A' + 10; // wielkie litery A-Z
+}
+
+char digit(int w) {
+    if (w < 10) {
+        return '0' + w;
+    }
+    return 'A' + (w - 10);
+}
+\end{lstlisting}
+Aby zamienić z systemu o podstawie $\beta$ na dziesiętny nie musimy liczyć potęg. 
+Przeglądamy cyfry od lewej strony i dla każdej mnożymy dotychczasowy wynik przez $\beta$, a następnie dodajemy cyfrę. 
+Dla $(1011)_2$ kolejne wartości wyniku to:
+\[
+    0 \to 1 \to 2 \to 5 \to 11.
+\]
+\begin{lstlisting}
+int toDecimal(string s, int b) {
+    int result = 0;
+    for (int i = 0; i < s.length(); i++) {
+        result = result * b + value(s[i]);
+    }
+    return result;
+}
+\end{lstlisting}
+Złożoność czasowa to $O(k)$, gdzie $k$ jest liczbą cyfr napisu \texttt{s}.
+Z dziesiętnego na system o podstawie $\beta$ bierzemy resztę z dzielenia przez $\beta$, a potem dzielimy liczbę przez $\beta$. 
+Cyfry powstają od końca, dlatego każdą nową dopisujemy \textbf{z przodu} napisu. 
+Liczbę $0$ trzeba obsłużyć osobno.
+\begin{lstlisting}
+string fromDecimal(int n, int b) {
+    if (n == 0) {
+        return "0";
+    }
+    string result = "";
+    while (n > 0) {
+        result = digit(n % b) + result;
+        n = n / b;
+    }
+    return result;
+}
+\end{lstlisting}
+Pętla wykonuje się tyle razy, ile cyfr ma wynik, czyli $O(\log_\beta (n))$ razy.
+\end{infonote}
+
+\begin{practicetask}[]
+Napisz program, który wczyta nieujemną liczbę całkowitą $n$ i wypisze jej zapis binarny.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wczyta zapis binarny liczby (jako napis) i wypisze jej wartość dziesiętną.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który dla liczby $n \ge 0$ i podstawy $2 \le b \le 16$ zwraca zapis liczby $n$ w systemie o podstawie $b$.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz funkcję, która dla zapisu liczby $s$ i podstawy $2 \le b \le 16$ zwraca jej wartość dziesiętną. 
+Jeśli napis zawiera znak, który nie jest cyfrą systemu o podstawie $b$, funkcja zwraca $-1$.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wczyta zapis liczby $s$ oraz podstawy $p$ i $q$ ($2 \le p,q \le 16$), a następnie wypisze zapis tej liczby w systemie o podstawie $q$. Napis $s$ jest zapisem w systemie o podstawie $p$.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który dla liczby $n>0$ i podstawy $2 \le b \le 10$ obliczy sumę cyfr oraz liczbę cyfr zapisu $n$ w systemie o podstawie $b$ nie używając napisów ani tablic.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który dla liczby $n>0$ znajdzie najmniejszą podstawę $b \ge 2$, dla której zapis $n$ w systemie o podstawie $b$ jest palindromem. 
+Nie ograniczaj podstawy do $16$ -- porównuj cyfry jako liczby, przechowując je w tablicy.
+\end{practicetask}
+
+\begin{practicetask}[]
+W pliku \href{https://raw.githubusercontent.com/BajtekRogue/MathPapers/main/MaturaInf/data/dane3.txt}
+     {dane3.txt} znajduje się $1000$ wierszy. 
+Każdy wiersz zawiera zapis liczby oraz podstawę systemu $b$ ($2 \le b \le 16$), w którym ta liczba jest zapisana. 
+Wartości wszystkich liczb są dodatnie i nie większe niż $1\,000\,000$.
+Napisz program, który znajdzie odpowiedzi na poniższe pytania i zapisze je do pliku \texttt{wyniki.txt}.
+\begin{enumerate}[label=\alph*)]
+    \item Podaj największą liczbę w pliku: jej zapis, podstawę oraz wartość dziesiętną.
+    \item Ile zapisów w pliku to palindromy?
+    \item Ile liczb ma w zapisie binarnym tyle samo zer co jedynek?
+    \item Oblicz sumę wszystkich liczb i podaj ją w systemie szesnastkowym.
+\end{enumerate}
+\end{practicetask}

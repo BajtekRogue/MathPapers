@@ -1,8 +1,122 @@
 \section{Złożoność Obliczeniowa}
 
+\begin{infonote}[Złożoność Czasowa]
+Złożoność czasowa określa liczbę operacji wykonywanych przez algorytm w zależności od rozmiaru danych wejściowych $n$.
+Na potrzeby naszych zadań złożoność czasową oznaczamy $T(n)$ oraz przyjmujemy, że:
+\begin{itemize}
+    \item Każda operacja arytmetyczna ($+,-,*,/$) kosztuje $1$.
+    \item Każde porównanie ($<,>,==,\ldots$) kosztuje $1$.
+    \item Każde przypisanie kosztuje $1$.
+    \item Każde zwiększenie lub zmniejszenie zmiennej o $1$ kosztuje $1$.
+    \item Odczyt lub zapis pojedynczej wartości kosztuje $1$.
+\end{itemize}
+\textbf{Przykład 1.}
+\begin{lstlisting}[language=C++, numbers=none]
+x = a + b;
+\end{lstlisting}
+Program wykonuje $2$ operacje: dodawanie i przypisanie, czyli
+\[
+    T(n) = 2
+\]
+
+\textbf{Przykład 2.}
+\begin{lstlisting}[language=C++, numbers=none]
+int x = 0;
+for (int i = 0; i < n; i++) {
+    x++;
+}
+\end{lstlisting}
+Liczymy:
+\begin{itemize}
+    \item Inicjalizacja $x$: $1$ operacja.
+    \item Inicjalizacja $i$: $1$ operacja.
+    \item Porównanie $i<n$: $n+1$ operacji.
+    \item Inkrementacja $i$: $n$ operacji.
+    \item Inkrementacja $x$: $n$ operacji.
+\end{itemize}
+Łącznie:
+\[
+T(n)=1+1+(n+1)+n+n=3n+3.
+\]
+
+\textbf{Przykład 3.}
+\begin{lstlisting}[language=C++, numbers=none]
+int x = 0;
+for (int i = 0; i < n; i++) {
+    for (int j = 0; j < n; j++) {
+        x++;
+    }
+}
+\end{lstlisting}
+Liczymy:
+\begin{itemize}
+    \item Inicjalizacja $x$: $1$ operacja.
+    \item Inicjalizacja $i$: $1$ operacja.
+    \item Porównania $i<n$: $n+1$ operacji.
+    \item Inkrementacje $i$: $n$ operacji.
+    \item Inicjalizacje $j$: $n$ operacji.
+    \item Porównania $j<n$: $n(n+1)$ operacji.
+    \item Inkrementacje $j$: $n^2$ operacji.
+    \item Inkrementacje $x$: $n^2$ operacji.
+\end{itemize}
+Łącznie:
+\[
+T(n)=3n^2+4n+3.
+\]
+\end{infonote}
+
+\begin{infonote}[Złożoność Pamięciowa]
+Złożoność pamięciowa określa ilość pamięci potrzebnej algorytmowi w zależności od rozmiaru danych wejściowych.
+Na potrzeby naszych zadań oznaczamy ją $S(n)$ a liczymy liczbę przechowywanych wartości.
+Pomijamy pamięć zajmowaną przez sam kod programu oraz pamięć potrzebną na dane wejściowe.
+
+\textbf{Przykład 1.}
+\begin{lstlisting}[language=C++, numbers=none]
+int x;
+int y;
+int T[10];
+\end{lstlisting}
+Program wykorzystuje:
+\[
+S(n)=1+1+10=12
+\]
+komórek pamięci.
+
+\textbf{Przykład 2.}
+\begin{lstlisting}[language=C++, numbers=none]
+int x = 0;
+int y = 0;
+int z = 0;
+\end{lstlisting}
+Złożoność pamięciowa:
+\[
+S(n)=3.
+\]
+
+\textbf{Przykład 3.}
+\begin{lstlisting}[language=C++, numbers=none]
+int n;
+int T[100];
+\end{lstlisting}
+Złożoność pamięciowa:
+\[
+S(n)=101.
+\]
+
+\textbf{Przykład 4.}
+\begin{lstlisting}[language=C++, numbers=none]
+int n;
+int T[n];
+\end{lstlisting}
+Złożoność pamięciowa:
+\[
+S(n)=n+1.
+\]
+\end{infonote}
+
 \begin{infonote}[Notacja Duże O]
-Złożoność obliczeniowa opisuje ilość zasobów potrzebnych do wykonania algorytmu w zależności od rozmiaru danych wejściowych $n$.
-Najczęściej analizujemy \textbf{złożoność czasową}, czyli liczbę operacji wykonywanych przez algorytm w zależności od $n$.
+Zwykle nie interesuje nas dokładna złożoność czasowa lub jest ona bardzo trudna do wyznaczenia.
+Stosujemy wtedy notacje dużego O.
 Notacja dużego $\mathcal{O}$ opisuje asymptotyczne tempo wzrostu funkcji.
 Pozwala określić, jak szybko rośnie liczba operacji algorytmu dla dużych danych wejściowych.
 Formalnie, dla funkcji $f,g:\mathbb{N}\to [0; +\infty]$ piszemy
@@ -51,8 +165,108 @@ $\mathcal{O}(n!)$ & silniowa
 \end{infonote}
 
 \begin{theorytask}[]
+Wykaż, że $1+2+3+\cdots+n=\frac{n(n+1)}{2}$ dla $n\in\mathbb{Z}_+$.
+\end{theorytask}
+
+\begin{theorytask}[]
+Wyznacz dokładną złożoność czasową oraz pamięciową poniższych programów.
+\begin{enumerate}[label=\alph*)]
+\item 
+\leavevmode
+\begin{lstlisting}[language=C++, numbers=none]
+int x = 0;
+int y = 10;
+x = x + y;
+y = x * 2;
+\end{lstlisting}
+\item 
+\leavevmode
+\begin{lstlisting}[language=C++, numbers=none]
+int x = 0;
+for (int i = 0; i < n; i++) {
+    x++;
+}
+\end{lstlisting}
+\item 
+\leavevmode
+\begin{lstlisting}[language=C++, numbers=none]
+int x = 0;
+for (int i = 0; i < n; i++) {
+    for (int j = 0; j < n; j++) {
+        x++;
+    }
+}
+\end{lstlisting}
+\item 
+\leavevmode
+\begin{lstlisting}[language=C++, numbers=none]
+int x = 0;
+for (int i = 0; i < n; i++) {
+    for (int j = 0; j < i; j++) {
+        x++;
+    }
+}
+\end{lstlisting}
+\item 
+\leavevmode
+\begin{lstlisting}[language=C++, numbers=none]
+int x = 0;
+for (int i = 1; i <= n; i *= 2) {
+    x++;
+}
+\end{lstlisting}
+\item 
+\leavevmode
+\begin{lstlisting}[language=C++, numbers=none]
+int x = 0;
+for (int i = 0; i < n; i++) {
+    x += 2;
+    x *= 3;
+}
+\end{lstlisting}
+\item 
+\leavevmode
+\begin{lstlisting}[language=C++, numbers=none]
+int T[n];
+int sum = 0;
+
+for (int i = 0; i < n; i++) {
+    T[i] = i;
+    sum += T[i];
+}
+\end{lstlisting}
+\item 
+\leavevmode 
+\begin{lstlisting}[language=C++, numbers=none]
+int A[n];
+int B[n];
+int C[n];
+
+for (int i = 0; i < n; i++) {
+    A[i] = i;
+    B[i] = 2 * i;
+    C[i] = A[i] + B[i];
+}
+\end{lstlisting}
+\item 
+\leavevmode
+\begin{lstlisting}[language=C++, numbers=none]
+int x = 0;
+
+for (int i = 0; i < n; i++) {
+    for (int j = 0; j < i; j++) {
+        for (int k = 0; k < j; k++) {
+            x++;
+        }
+    }
+}
+\end{lstlisting}
+\end{enumerate}
+\end{theorytask}
+
+\begin{theorytask}[]
 Dla podanych funkcji uprość je maksymalnie w notacji $\mathcal{O}$
-\begin{itemize}
+\begin{enumerate}[label=\alph*)]
     \item $n^2+5n+12$
     \item $3n^3+7n^2+n$
     \item $n+\log (n)$
@@ -65,7 +279,7 @@ Dla podanych funkcji uprość je maksymalnie w notacji $\mathcal{O}$
     \item $n^2\log (n)+n^2$
     \item $7n^4+3n^2\log (n)+100n$
     \item $n^2+2n^3+5^n$
-\end{itemize}
+\end{enumerate}
 \end{theorytask}
 
 \begin{theorytask}[]
@@ -94,7 +308,7 @@ $n!$ & & & & & & &
 
 \begin{theorytask}[]
 Uporządkuj następujące funkcje rosnąco względem porządku $\mathcal{O}$.
-\begin{itemize}
+\begin{enumerate}[label=\alph*)]
     \item $n^\pi$
     \item $\sqrt{2\pi n}$
     \item $n+13$
@@ -103,12 +317,12 @@ Uporządkuj następujące funkcje rosnąco względem porządku $\mathcal{O}$.
     \item $n^2\log (n)$
     \item $e^\pi$
     \item $(\log (n))^{11}$
-\end{itemize}
+\end{enumerate}
 \end{theorytask}
 
 \begin{theorytask}[]
 Uporządkuj następujące funkcje rosnąco względem porządku $\mathcal{O}$.
-\begin{itemize}
+\begin{enumerate}[label=\alph*)]
     \item $2^{\sqrt{\log (n)}}$
     \item $2^n$
     \item $n^{4/3}$
@@ -116,5 +330,5 @@ Uporządkuj następujące funkcje rosnąco względem porządku $\mathcal{O}$.
     \item $n^{\log (n)}$
     \item $2^{2^n}$
     \item $2^{n^2}$
-\end{itemize}
+\end{enumerate}
 \end{theorytask}

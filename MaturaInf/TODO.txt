@@ -1,7 +1,0 @@
-
-Wydawanie reszty z użyciem algorytmu zachłannego
-Szukanie najdłuższego wspólnego podciągu
-
-DP
-Trees
-greedy

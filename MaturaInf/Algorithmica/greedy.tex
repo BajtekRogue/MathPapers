@@ -1,0 +1,132 @@
+\needspace{12cm}
+
+\section{Algorytmy Zachłanne}
+
+\begin{infonote}[Podejście Zachłanne]
+Algorytm zachłanny buduje rozwiązanie krok po kroku, w każdym kroku wybierając to, co w danej chwili wygląda najlepiej. 
+Raz podjętej decyzji już nie zmienia.
+Takie algorytmy są zwykle proste i szybkie, ale \textbf{nie zawsze dają rozwiązanie optymalne}. 
+Aby pokazać, że metoda zachłanna jest błędna, wystarczy jeden kontrprzykład.
+Aby pokazać, że jest poprawna, potrzebny jest dowód.
+\end{infonote}
+
+\begin{infonote}[Wydawanie Reszty]
+Chcemy wydać kwotę jak najmniejszą liczbą monet, mając dowolnie wiele monet każdego nominału. 
+Metoda zachłanna bierze za każdym razem największy nominał, który nie przekracza pozostałej kwoty.
+\begin{lstlisting}[language=C++]
+void change(int amount) {
+    int coins[9] = {500, 200, 100, 50, 20, 10, 5, 2, 1};
+    for (int i = 0; i < 9; i++) {
+        while (amount >= coins[i]) {
+            cout << coins[i] << " ";
+            amount = amount - coins[i];
+        }
+    }
+}
+\end{lstlisting}
+Dla polskich nominałów (w groszach) ta metoda jest optymalna. 
+Dla innych nominałów nie musi być. 
+Dla monet $1, 3, 4$ i kwoty $6$ otrzymamy $4+1+1$, czyli trzy monety, a wystarczą dwie: $3+3$. 
+Taki przypadek rozwiązujemy programowaniem dynamicznym.
+\end{infonote}
+
+\begin{infonote}[Wybór Zajęć]
+Dane są zajęcia, z których każde ma czas rozpoczęcia i zakończenia. 
+Chcemy wybrać jak najwięcej zajęć, które się nie nakładają. 
+Kolejne zajęcia mogą zacząć się w chwili zakończenia poprzednich.
+Sortujemy zajęcia według czasu zakończenia i bierzemy każde, które nie koliduje z ostatnio wybranym. 
+Zajęcia kończące się najwcześniej zostawiają najwięcej czasu na pozostałe.
+\begin{lstlisting}[language=C++]
+int activities(int start[], int finish[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - 1 - i; j++) {
+            if (finish[j] > finish[j + 1]) {
+                swap(finish[j], finish[j + 1]);
+                swap(start[j], start[j + 1]);
+            }
+        }
+    }
+    int count = 0;
+    int last = 0; // end of last chosen activity
+    for (int i = 0; i < n; i++) {
+        if (start[i] >= last) {
+            count++;
+            last = finish[i];
+        }
+    }
+    return count;
+}
+\end{lstlisting}
+\end{infonote}
+
+\begin{infonote}[Ułamkowy Problem Plecakowy]
+Mamy plecak o pojemności $W$ oraz przedmioty, z których każdy ma wagę i wartość. 
+Chcemy zabrać przedmioty o jak największej łącznej wartości. 
+W wersji \textbf{ułamkowej} można brać części przedmiotów.
+Sortujemy przedmioty malejąco według stosunku wartości do wagi i bierzemy je po kolei. 
+Z ostatniego bierzemy tylko tyle, ile się zmieści.
+\begin{lstlisting}[language=C++]
+float knapsack(int weight[], int value[], int n, int W) {
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - 1 - i; j++) {
+            // value[j] / weight[j] < value[j+1] / weight[j+1]
+            if (value[j] * weight[j + 1] < value[j + 1] * weight[j]) {
+                swap(value[j], value[j + 1]);
+                swap(weight[j], weight[j + 1]);
+            }
+        }
+    }
+    float result = 0;
+    for (int i = 0; i < n && W > 0; i++) {
+        if (weight[i] <= W) {
+            result = result + value[i];
+            W = W - weight[i];
+        } else {
+            result = result + 1.0 * value[i] * W / weight[i];
+            W = 0;
+        }
+    }
+    return result;
+}
+\end{lstlisting}
+\end{infonote}
+
+\begin{infonote}[Dyskretny Problem Plecakowy]
+Jeśli każdy przedmiot trzeba wziąć w całości albo wcale, metoda zachłanna może zawieść. 
+Niech $W=10$, a przedmioty (waga, wartość) to $(6, 30)$, $(5, 20)$ i $(5, 20)$.
+Najlepszy stosunek wartości do wagi ma pierwszy przedmiot, ale po jego zabraniu nie zmieści się już żaden inny, więc otrzymujemy wartość $30$. 
+Biorąc dwa pozostałe, otrzymujemy $40$. 
+Ten problem rozwiązujemy programowaniem dynamicznym.
+\end{infonote}
+
+\begin{theorytask}[]
+Wydaj zachłannie kwoty $289$, $740$ i $998$ groszy, używając polskich nominałów.
+\end{theorytask}
+
+\begin{theorytask}[]
+Dla nominałów $1, 7, 10$ znajdź dwie różne kwoty, dla których metoda zachłanna nie daje najmniejszej liczby monet.
+\end{theorytask}
+
+\begin{theorytask}[]
+Wybierz jak najwięcej niekolidujących zajęć spośród: $[1,4]$, $[3,5]$, $[0,6]$, $[5,7]$, $[3,9]$, $[5,9]$, $[6,10]$, $[8,11]$, $[8,12]$, $[2,14]$, $[12,16]$.
+\end{theorytask}
+
+\begin{theorytask}[]
+Plecak ma pojemność $15$, a przedmioty (waga, wartość) to: $(2,10)$, $(3,12)$, $(5,25)$, $(7,28)$, $(4,12)$, $(1,7)$. 
+Rozwiąż metodą zachłanną wersję ułamkową i dyskretną. 
+Czy w wersji dyskretnej otrzymany wynik jest optymalny?
+\end{theorytask}
+
+\begin{practicetask}[]
+W kasie znajduje się ograniczona liczba monet każdego nominału. 
+Napisz program, który zachłannie wyda zadaną kwotę lub wypisze informację, że tym sposobem się nie udało.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który z cyfr podanej liczby utworzy największą i najmniejszą liczbę.
+\end{practicetask}
+
+\begin{practicetask}[]
+Dane są godziny przyjazdu i odjazdu $n$ pociągów. 
+Napisz program, który obliczy najmniejszą liczbę peronów potrzebnych, aby żadne dwa pociągi nie stały jednocześnie przy tym samym peronie.
+\end{practicetask}

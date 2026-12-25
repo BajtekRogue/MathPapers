@@ -193,6 +193,15 @@ Dla tablicy $[8, 3, 6, 1, 9, 2, 7, 5]$:
 Ile porównań elementów wykona każdy z algorytmów: przez wybieranie, bąbelkowy, przez wstawianie i szybki, dla tablicy $[1, 2, 3, \ldots, n]$?
 \end{theorytask}
 
+\begin{theorytask}[]
+Załóżmy, że $n$ jest potęgą dwójki.
+Niech $T(n)$ będzie liczbą porównań wykonywaną podczas algorytmu Merge Sort.
+\begin{enumerate}[label=\alph*)]
+    \item Uzasadnij, że $T(1)=1$ oraz $T(n)=2\cdot T(\frac{n}{2}) + n$ dla $n\ge1$.
+    \item Pokaż, że $T(n)=\mathcal{O}(n\log(n))$.
+\end{enumerate}
+\end{theorytask}
+
 \begin{practicetask}[]
 Napisz program, który posortuje tablicę liczb tak, aby najpierw były liczby parzyste rosnąco, a potem nieparzyste malejąco.
 \end{practicetask}

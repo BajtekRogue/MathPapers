@@ -1,0 +1,84 @@
+\section{Tablice 2D}
+
+\begin{infonote}[Obsługa Tablic 2D]
+Tablicę dwuwymiarową możemy wyobrazić sobie jako tabelę (macierz) złożoną z wierszy i kolumn. 
+W języku C++ deklarujemy ją, podając najpierw liczbę wierszy, a następnie liczbę kolumn, np. \texttt{int T[3][4];} oznacza 3 wiersze (indeksowane $0, 1, 2$) oraz 4 kolumny (indeksowane $0, 1, 2, 3$).
+Do przejścia po wszystkich elementach tablicy 2D używamy najczęściej dwóch zagnieżdżonych pętli \texttt{for}: zewnętrzna pętla przechodzi po wierszach (\texttt{i}), a wewnętrzna po kolumnach (\texttt{j}).
+\begin{lstlisting}[language=C++]
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+
+using namespace std;
+
+int main() {
+    // Seed the generator once at the start of the program  
+    srand(time(0));
+
+    const int n = 3; // liczba wierszy
+    const int m = 4; // liczba kolumn
+    int T[n][m];
+
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < m; j++) {
+            // Generate a random number between 1 and 100
+            T[i][j] = rand() % 100 + 1;
+        }
+    }
+
+    // Print the array by rows
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < m; j++) {
+            cout << T[i][j] << " ";
+        }
+        cout << endl;
+    }
+
+    return 0;
+}
+\end{lstlisting}
+\end{infonote}
+
+\begin{practicetask}[]
+Napisz program, który wczyta 12 liczb od użytkownika, a następnie wypisze je w postaci tabeli (3 wiersze po 4 liczby).
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wypisze tablicę dwuwymiarową w odwrotnej kolejności (od ostatniego wiersza i ostatniej kolumny do elementu \texttt{T[0][0]}).
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który obliczy sumę wszystkich liczb znajdujących się w tablicy dwuwymiarowej.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który obliczy i wypisze sumę liczb osobno dla każdego wiersza oraz osobno dla każdej kolumny tablicy dwuwymiarowej.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który obliczy średnią arytmetyczną wszystkich liczb w tablicy dwuwymiarowej oraz wypisze te liczby, które są większe od tej średniej.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który zliczy, ile liczb w tablicy jest parzystych, a ile nieparzystych.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który znajdzie najmniejszą liczbę w tablicy dwuwymiarowej.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który znajdzie współrzędne (indeks wiersza oraz indeks kolumny), na których występuje najmniejsza liczba w tablicy dwuwymiarowej.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który dla kwadratowej tablicy obliczy sumę elementów leżących na głównej przekątnej ($i = j$) oraz na przekątnej pobocznej ($i + j = n - 1$).
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który znajdzie numer wiersza o największej sumie elementów w tablicy dwuwymiarowej oraz wypisze tę sumę.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który znajdzie w tablicy $n \times m$ fragment o rozmiarze $k \times k$ o największej sumie elementów. 
+\end{practicetask}

@@ -1,0 +1,121 @@
+\section{Szyfrowanie}
+
+\begin{infonote}[Szyfr Cezara]
+Każdą literę tekstu jawnego przesuwamy w alfabecie o stały klucz $k$. 
+Jeśli wyjdziemy poza literę \texttt{Z}, zawijamy na początek alfabetu.
+Matematycznie, dla numeru litery $x \in \{0, 1,\dots, 25\}$:
+\[
+    E(x) = (x + k) \bmod 26, \qquad D(x) = (x - k) \bmod 26.
+\]
+Aby uniknąć ujemnej reszty w języku C++, przy odszyfrowywaniu stosujemy \texttt{(x - k \% 26 + 26) \% 26}. 
+\begin{lstlisting}[language=C++]
+string caesar(string s, int k) {
+    k = (k % 26 + 26) % 26;
+    for (int i = 0; i < s.length(); i++) {
+        if (s[i] >= 'A' && s[i] <= 'Z') {
+            s[i] = 'A' + (s[i] - 'A' + k) % 26;
+        }
+    }
+    return s;
+}
+\end{lstlisting}
+\end{infonote}
+
+\begin{infonote}[Szyfr płotkowy]
+Jest to szyfr przestawieniowy. Zapisujemy kolejne znaki tekstu wzdłuż przekątnych (zygzakiem) w $h$ wierszach (wysokość płotka), odbijając się od górnego i dolnego wiersza. Szyfrogram otrzymujemy, odczytując znaki kolejno wierszami od góry do dołu.
+
+Przykład dla słowa \texttt{MATURA} i klucza $h = 3$:
+\begin{center}
+\begin{tabular}{cccccc}
+\texttt{M} & & & & \texttt{R} & \\
+& \texttt{A} & & \texttt{U} & & \texttt{A} \\
+& & \texttt{T} & & & \\
+\end{tabular}
+\end{center}
+Odczytując wierszami, dostajemy szyfrogram: \texttt{MRAUAT}.
+\end{infonote}
+
+\begin{infonote}[Szyfr Vigen\`ere'a]
+Jest to uogólnienie szyfru Cezara, w którym przesunięcie zależy od pozycji znaku. 
+Zamiast jednej liczby używamy słowa kluczowego, które powtarzamy cyklicznie do długości tekstu jawnego. 
+Dla $i$-tej litery tekstu $x_i$ oraz odpowiadającej jej litery klucza $k_i$:
+\[
+    E(x_i) = (x_i + k_i) \bmod 26, \qquad D(x_i) = (x_i - k_i) \bmod 26.
+\]
+Przykład dla tekstu \texttt{ALAMAKOTA} i klucza \texttt{KOT}: klucz powtarzamy jako \texttt{KOTKOTKOT}. Pierwsza litera: \texttt{A} ($0$) + \texttt{K} ($10$) = \texttt{K} ($10$). Złożoność czasowa to $\mathcal{O}(n)$.
+\begin{lstlisting}[language=C++]
+string vigenere(string s, string key) {
+    int m = key.length();
+    for (int i = 0; i < s.length(); i++) {
+        int shift = key[i % m] - 'A';
+        s[i] = 'A' + (s[i] - 'A' + shift) % 26;
+    }
+    return s;
+}
+\end{lstlisting}
+\end{infonote}
+
+\begin{infonote}[Szyfr Playfair]
+Szyfr Playfair szyfruje tekst parami liter. 
+Najpierw budujemy tablicę $5 \times 5$ na podstawie słowa kluczowego: wpisujemy bez powtórzeń litery klucza, a następnie pozostałe litery alfabetu. 
+Ponieważ alfabet ma 26 liter, łączymy \texttt{I} oraz \texttt{J} w jedną komórkę.
+Przed szyfrowaniem dzielimy tekst na pary. 
+Jeśli w parze znajdują się dwie takie same litery, wstawiamy między nie literę \texttt{X}. 
+Jeśli na końcu zostanie jedna litera, dopisujemy \texttt{X}.
+Dla każdej pary liter $(A, B)$ stosujemy jedną z trzech reguł:
+\begin{itemize}
+    \item Ta sama kolumna: każdą literę zastępujemy literą bezpośrednio pod nią (zawijając do góry).
+    \item Ten sam wiersz: każdą literę zastępujemy literą bezpośrednio po prawej stronie (zawijając do lewej).
+    \item Różne wiersze i kolumny (prostokąt): każdą literę zastępujemy literą leżącą w tym samym wierszu, ale w kolumnie drugiej litery pary.
+\end{itemize}
+Przy odszyfrowywaniu dla tej samej kolumny przesuwamy się w górę, dla tego samego wiersza w lewo, a reguła prostokąta pozostaje bez zmian.
+\end{infonote}
+
+\begin{theorytask}[]
+Zaszyfruj słowo \texttt{INFORMATYKA} szyfrem Cezara z kluczem $k = 5$. Następnie odszyfruj słowo \texttt{XTYFW} zaszyfrowane tym samym kluczem.
+\end{theorytask}
+
+\begin{theorytask}[]
+Zaszyfruj słowo \texttt{ALGORYTMIKA} szyfrem płotkowym o wysokości płotka:
+\begin{enumerate}[label=\alph*)]
+    \item $h = 2$
+    \item $h = 3$
+    \item $h = 4$
+\end{enumerate}
+\end{theorytask}
+
+\begin{theorytask}[]
+Odszyfruj tekst \texttt{MRAUAT} wiedząc, że został zaszyfrowany szyfrem płotkowym dla $h = 3$.
+\end{theorytask}
+
+\begin{theorytask}[]
+Zaszyfruj słowo \texttt{PROGRAM} szyfrem Vigen\`ere'a z kluczem \texttt{KOD}.
+\end{theorytask}
+
+\begin{theorytask}[]
+Zbuduj tablicę $5 \times 5$ szyfru Playfair dla klucza \texttt{MATURA} (łącząc \texttt{I} i \texttt{J}), a następnie zaszyfruj słowo \texttt{INFORMATYKA}.
+\end{theorytask}
+
+\begin{practicetask}[]
+Napisz program, który wczyta napis (wielkie litery \texttt{A--Z}) oraz liczbę całkowitą $k$, a następnie wypisze zaszyfrowany oraz odszyfrowany tekst metodą szyfru Cezara.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który dla podanego szyfrogramu (zaszyfrowanego szyfrem Cezara nieznanym kluczem) wypisze wszystkie 26 możliwych odszyfrowań.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wczyta napis oraz wysokość płotka $h \ge 2$, a następnie zaszyfruje napis szyfrem płotkowym.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który wczyta tekst jawny oraz słowo kluczowe (tylko wielkie litery), a następnie zaszyfruje i odszyfruje tekst szyfrem Vigen\`ere'a.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który dla podanego słowa kluczowego wygeneruje i wypisze tablicę $5 \times 5$ szyfru Playfair (traktując \texttt{J} jako \texttt{I}).
+\end{practicetask}
+
+\begin{practicetask}[]
+Rozszerz poprzedni program tak, aby wczytał słowo do zaszyfrowania, podzielił je na odpowiednie pary liter (dodając \texttt{X} tam, gdzie to konieczne) i wypisał zaszyfrowany tekst metodą Playfair.
+\end{practicetask}

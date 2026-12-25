@@ -1,15 +1,7 @@
 
-Szyfrowanie:
-Szyfrowanie Cezara
-Szyfrowanie płotkowe
-Szyfrowanie Vigenère'a
-Szyfrowanie Playfair
-
 Wydawanie reszty z użyciem algorytmu zachłannego
 Szukanie najdłuższego wspólnego podciągu
 
-2D arrays
 DP
 Trees
-Ciphers
 greedy

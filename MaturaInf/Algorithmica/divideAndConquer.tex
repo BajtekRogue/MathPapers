@@ -1,0 +1,127 @@
+\needspace{12cm}
+
+\section{Dziel i Zwyciężaj}
+
+\begin{infonote}[Metoda Dziel i Zwyciężaj]
+Metoda ta polega na podziale problemu na mniejsze problemy tego samego rodzaju, rozwiązaniu ich (zwykle rekurencyjnie) i połączeniu wyników. 
+Przykładami są sortowanie przez scalanie, sortowanie szybkie i szybkie potęgowanie. 
+\end{infonote}
+
+\begin{infonote}[Wyszukiwanie Binarne]
+W tablicy \textbf{posortowanej} niemalejąco nie musimy przeglądać wszystkich elementów. 
+Porównujemy szukaną wartość $x$ ze środkowym elementem i odrzucamy połowę, w której $x$ na pewno nie ma.
+
+\textbf{Wersja iteracyjna:}
+\begin{lstlisting}[language=C++]
+int binarySearch(int T[], int n, int x) {
+    int left = 0;
+    int right = n - 1;
+    while (left <= right) {
+        int mid = (left + right) / 2;
+        if (T[mid] == x) {
+            return mid;
+        }
+        if (T[mid] < x) {
+            left = mid + 1;
+        } else {
+            right = mid - 1;
+        }
+    }
+    return -1;
+}
+\end{lstlisting}
+\textbf{Wersja rekurencyjna:}
+\begin{lstlisting}[language=C++]
+int binarySearch(int T[], int left, int right, int x) {
+    if (left > right) {
+        return -1;
+    }
+    int mid = (left + right) / 2;
+    if (T[mid] == x) {
+        return mid;
+    }
+    if (T[mid] < x) {
+        return binarySearch(T, mid + 1, right, x);
+    }
+    return binarySearch(T, left, mid - 1, x);
+}
+\end{lstlisting}
+Pierwsze wywołanie to \texttt{binarySearch(T, 0, n - 1, x)}.
+Przeszukiwanie binarne ma złożoność czasową $\mathcal{O}(\log(n))$.
+\end{infonote}
+
+\begin{infonote}[Całkowity Pierwiastek Kwadratowy]
+Dla liczby całkowitej $n \ge 0$ szukamy największej liczby całkowitej $k$ takiej, że $k^2 \le n$, czyli $k = \lfloor \sqrt{n} \rfloor$. 
+Liczby spełniające ten warunek to $0, 1, \ldots, k$, a wszystkie większe już go nie spełniają, więc możemy zastosować wyszukiwanie binarne.
+\begin{lstlisting}[language=C++]
+int intSqrt(int n) {
+    int left = 0;
+    int right = n;
+    int result = 0;
+    while (left <= right) {
+        int mid = (left + right) / 2;
+        if (mid * mid <= n) {
+            result = mid;
+            left = mid + 1;
+        } else {
+            right = mid - 1;
+        }
+    }
+    return result;
+}
+\end{lstlisting}
+Przy okazji łatwo sprawdzić, czy $n$ jest kwadratem liczby całkowitej: wystarczy, że $k^2 = n$.
+Złożoność czasowa to $\mathcal{O}(\log(n))$.
+\end{infonote}
+
+\begin{infonote}[Miejsce Zerowe metodą Bisekcji]
+Mamy funkcje ciągłą $f:[a,b]\to\mathbb{R}$ oraz $f(a),f(b)$ są różnych znaków.
+Szukamy $r\in [a,b]$ takiego, że $f(r)=0$ (wiemy, że istnieje) z dokładnością do $\varepsilon$.
+Wybieramy tę połowę, na której końcach znaki funkcji są różne.
+\begin{lstlisting}[language=C++]
+float f(float x) {
+    return x * x * x - x - 2;
+}
+
+float findRoot(float a, float b, float eps) {
+    while (b - a > eps) {
+        float mid = (a + b) / 2;
+        if (f(mid) == 0) {
+            return mid;
+        }
+        if (f(a) * f(mid) < 0) {
+            b = mid;
+        } else {
+            a = mid;
+        }
+    }
+    return (a + b) / 2;
+}
+\end{lstlisting}
+Po $k$ krokach przedział ma długość $\frac{b-a}{2^k}$, więc liczba kroków to $\mathcal{O}\left(\log (\frac{b-a}{\varepsilon})\right)$.
+\end{infonote}
+
+\begin{theorytask}[]
+Dana jest tablica $[2, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37]$. Podaj, z którymi elementami zostanie porównana wartość $x$ w wyszukiwaniu binarnym dla $x = 23$, $x = 5$ i $x = 30$.
+\end{theorytask}
+
+\begin{theorytask}[]
+Ile najwięcej elementów porówna z szukaną wartością wyszukiwanie binarne w tablicy o $1000$ elementach, a ile w tablicy o $10^6$ elementach?
+\end{theorytask}
+
+\begin{theorytask}[]
+Wykonaj cztery kroki metody bisekcji dla funkcji $f(x) = x^2 - 3$ na przedziale $[1, 2]$.
+\end{theorytask}
+
+\begin{practicetask}[]
+Napisz program, który dla liczby całkowitej $0 \le n \le 10^9$ obliczy część całkowitą z $\sqrt{n}$ wyszukiwaniem binarnym, używając tylko liczb całkowitych.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który dla posortowanej tablicy obliczy, ile razy występuje w niej wartość $x$, w czasie $\mathcal{O}(\log n)$.
+\end{practicetask}
+
+\begin{practicetask}[]
+Dana jest tablica, której elementy najpierw rosną, a potem maleją. 
+Napisz program, który znajdzie jej największy element w czasie $\mathcal{O}(\log n)$.
+\end{practicetask}

@@ -1,0 +1,206 @@
+\needspace{12cm}
+
+\section{Sortowanie}
+
+\begin{infonote}[Problem Sortowania]
+Posortować tablicę to ustawić jej elementy w określonej kolejności, u nas domyślnie niemalejącej. 
+We wszystkich algorytmach tablica \texttt{T} ma $n$ elementów o indeksach od $0$ do $n-1$. Do zamiany dwóch elementów służy funkcja \texttt{swap(x, y)}.
+
+Sortowanie nazywamy \textbf{stabilnym}, jeśli elementy równe zachowują swoją pierwotną kolejność względem siebie.
+\end{infonote}
+
+\begin{infonote}[Sortowanie przez Wybieranie]
+Szukamy najmniejszego elementu w nieposortowanej części tablicy i zamieniamy go z pierwszym elementem tej części.
+\begin{lstlisting}[language=C++]
+void selectionSort(int T[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        int minIndex = i;
+        for (int j = i + 1; j < n; j++) {
+            if (T[j] < T[minIndex]) {
+                minIndex = j;
+            }
+        }
+        swap(T[i], T[minIndex]);
+    }
+}
+\end{lstlisting}
+Złożoność czasowa to zawsze $\mathcal{O}(n^2)$, a pamięciowa $\mathcal{O}(1)$.
+Algorytm nie jest stabilny.
+\end{infonote}
+
+\begin{infonote}[Sortowanie Bąbelkowe]
+Porównujemy sąsiednie elementy i zamieniamy je, jeśli stoją w złej kolejności.
+Po pierwszym przejściu największy element znajduje się na końcu, po drugim -- drugi największy na przedostatnim miejscu i tak dalej. 
+Jeśli w trakcie przejścia nie wykonaliśmy żadnej zamiany, tablica jest już posortowana.
+\begin{lstlisting}[language=C++]
+void bubbleSort(int T[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        bool swapped = false;
+        for (int j = 0; j < n - 1 - i; j++) {
+            if (T[j] > T[j + 1]) {
+                swap(T[j], T[j + 1]);
+                swapped = true;
+            }
+        }
+        if (!swapped) {
+            return;
+        }
+    }
+}
+\end{lstlisting}
+Złożoność czasowa to $\mathcal{O}(n^2)$, a dla tablicy już posortowanej $\mathcal{O}(n)$. Pamięciowa to $\mathcal{O}(1)$. Algorytm jest stabilny.
+\end{infonote}
+
+\begin{infonote}[Sortowanie przez Wstawianie]
+Lewa część tablicy jest posortowana. 
+Bierzemy kolejny element i przesuwamy większe od niego elementy o jedno miejsce w prawo, a następnie wstawiamy go w powstałą lukę. 
+Tak jak zwykle układa się karty w ręce.
+\begin{lstlisting}[language=C++]
+void insertionSort(int T[], int n) {
+    for (int i = 1; i < n; i++) {
+        int x = T[i];
+        int j = i - 1;
+        while (j >= 0 && T[j] > x) {
+            T[j + 1] = T[j];
+            j--;
+        }
+        T[j + 1] = x;
+    }
+}
+\end{lstlisting}
+Złożoność czasowa to $\mathcal{O}(n^2)$, a dla tablicy już posortowanej $\mathcal{O}(n)$. Pamięciowa to $\mathcal{O}(1)$. 
+Algorytm jest stabilny.
+\end{infonote}
+
+\begin{infonote}[Sortowanie przez Scalanie]
+Dzielimy tablicę na dwie połowy, sortujemy każdą z nich rekurencyjnie, a następnie scalamy dwie posortowane części w jedną. 
+Scalając, za każdym razem bierzemy mniejszy z pierwszych niewykorzystanych elementów obu części.
+\begin{lstlisting}[language=C++]
+
+void merge(int T[], int left, int mid, int right) {
+    int tmp[right - left + 1];
+    int i = left;
+    int j = mid + 1;
+    int k = left;
+    while (i <= mid && j <= right) {
+        if (T[i] <= T[j]) {
+            tmp[k] = T[i];
+            i++;
+        } else {
+            tmp[k] = T[j];
+            j++;
+        }
+        k++;
+    }
+    while (i <= mid) {
+        tmp[k] = T[i];
+        i++;
+        k++;
+    }
+    while (j <= right) {
+        tmp[k] = T[j];
+        j++;
+        k++;
+    }
+    for (int p = left; p <= right; p++) {
+        T[p] = tmp[p];
+    }
+}
+
+void mergeSort(int T[], int left, int right) {
+    if (left >= right) {
+        return;
+    }
+    int mid = (left + right) / 2;
+    mergeSort(T, left, mid);
+    mergeSort(T, mid + 1, right);
+    merge(T, left, mid, right);
+}
+\end{lstlisting}
+Pierwsze wywołanie to \texttt{mergeSort(T, 0, n - 1)}. 
+Złożoność czasowa to $\mathcal{O}(n \log (n))$, a pamięciowa $\mathcal{O}(n)$. 
+Algorytm jest stabilny.
+\end{infonote}
+
+\begin{infonote}[Sortowanie Szybkie]
+Wybieramy element zwany \textbf{piwotem} (w praktyce losowo), u nas ostatni element fragmentu tablicy. 
+Przestawiamy elementy tak, aby po lewej stronie piwota były elementy nie większe od niego, a po prawej większe. 
+Piwot jest wtedy na swoim docelowym miejscu, więc pozostaje posortować rekurencyjnie obie strony.
+\begin{lstlisting}[language=C++]
+int partition(int T[], int left, int right) {
+    int pivot = T[right];
+    int k = left;
+    for (int i = left; i < right; i++) {
+        if (T[i] <= pivot) {
+            swap(T[i], T[k]);
+            k++;
+        }
+    }
+    swap(T[k], T[right]);
+    return k;
+}
+
+void quickSort(int T[], int left, int right) {
+    if (left >= right) {
+        return;
+    }
+    int p = partition(T, left, right);
+    quickSort(T, left, p - 1);
+    quickSort(T, p + 1, right);
+}
+\end{lstlisting}
+Pierwsze wywołanie to \texttt{quickSort(T, 0, n - 1)}. 
+Średnia złożoność czasowa wynosi $\mathcal{O}(n \log (n))$. 
+W najgorszym przypadku, np. dla tablicy już posortowanej, wynosi $\mathcal{O}(n^2)$. 
+Stos wywołań zajmuje średnio $\mathcal{O}(\log n)$, a w najgorszym przypadku $\mathcal{O}(n)$ pamięci. 
+Algorytm nie jest stabilny.
+\end{infonote}
+
+\begin{infonote}[Funkcja \texttt{sort}]
+W programach można użyć gotowej funkcji z biblioteki \texttt{<algorithm>}. Jej złożoność to $\mathcal{O}(n \log (n))$. 
+Aby zmienić kolejność, podajemy funkcję porównującą, która zwraca \texttt{true}, gdy \texttt{a} ma stać przed \texttt{b}.
+\begin{lstlisting}[language=C++]
+bool descending(int a, int b) {
+    return a > b;
+}
+
+int main() {
+    int T[5] = {3, 1, 4, 1, 5};
+    sort(T, T + 5);             // 1 1 3 4 5
+    sort(T, T + 5, descending); // 5 4 3 1 1
+}
+\end{lstlisting}
+\end{infonote}
+
+\begin{theorytask}[]
+Dla tablicy $[7, 2, 9, 4, 1, 5]$ zapisz jej zawartość po każdym przebiegu zewnętrznej pętli w sortowaniu:
+\begin{enumerate}[label=\alph*)]
+    \item przez wybieranie,
+    \item bąbelkowym,
+    \item przez wstawianie.
+\end{enumerate}
+\end{theorytask}
+
+\begin{theorytask}[]
+Dla tablicy $[8, 3, 6, 1, 9, 2, 7, 5]$:
+\begin{enumerate}[label=\alph*)]
+    \item narysuj drzewo podziałów i scaleń w sortowaniu przez scalanie,
+    \item zapisz zawartość tablicy po każdym wywołaniu funkcji \texttt{partition} w sortowaniu szybkim.
+\end{enumerate}
+\end{theorytask}
+
+\begin{theorytask}[]
+Ile porównań elementów wykona każdy z algorytmów: przez wybieranie, bąbelkowy, przez wstawianie i szybki, dla tablicy $[1, 2, 3, \ldots, n]$?
+\end{theorytask}
+
+\begin{practicetask}[]
+Napisz program, który posortuje tablicę liczb tak, aby najpierw były liczby parzyste rosnąco, a potem nieparzyste malejąco.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który sortuje liczby niemalejąco według sumy cyfr, a przy równej sumie według wartości.
+\end{practicetask}
+
+\begin{practicetask}[]
+Napisz program, który sortuje napisy niemalejąco według sumy znaków ASCII, a przy równej sumie według leksykograficznie.
+\end{practicetask}

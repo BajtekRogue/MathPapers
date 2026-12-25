@@ -147,6 +147,43 @@ Aby zamienić liczbę na system dziesiętny, mnożymy każdą cyfrę przez odpow
 \]
 \end{infonote}
 
+\begin{infonote}[Schemat Hornera]
+Chcemy obliczyć wartość wielomianu
+\[
+    W(x) = a_nx^n + a_{n-1}x^{n-1} + \cdots + a_1x + a_0.
+\]
+Obliczanie każdej potęgi osobno wymaga około $\frac{n^2}{2}$ mnożeń. 
+Możemy jednak wielokrotnie wyłączyć $x$ przed nawias:
+\[
+    W(x) = (\ldots((a_nx + a_{n-1})x + a_{n-2})x + \cdots + a_1)x + a_0.
+\]
+Zaczynamy od $a_n$, a następnie w każdym kroku mnożymy wynik przez $x$ i dodajemy kolejny współczynnik. 
+Wykonujemy tylko $n$ mnożeń i $n$ dodawań.
+
+\textbf{Przykład:} dla $W(x) = 2x^3+3x^2+5x+7$ mamy $W(x) = ((2x+3)x+5)x+7$.
+Dla $x=4$ kolejne wyniki to:
+\[
+    2 \to 11 \to 49 \to 203.
+\]
+W poniższej funkcji tablica \texttt{a} zawiera $n+1$ współczynników, zaczynając od współczynnika przy najwyższej potędze.
+\begin{lstlisting}[language=C++]
+int horner(int a[], int n, int x) {
+    int result = a[0];
+    for (int i = 1; i <= n; i++) {
+        result = result * x + a[i];
+    }
+    return result;
+}
+\end{lstlisting}
+Złożoność czasowa to $\mathcal{O}(n)$.
+Związek z systemami liczbowymi jest dość prosty. 
+Liczba $(a_n a_{n-1} \ldots a_0)_\beta$ to wartość wielomianu $W(x)$ dla $x=\beta$. 
+Na przykład dla $(2AF)_{16}$ kolejne wyniki to:
+\[
+    2 \to 2 \cdot 16 + 10 = 42 \to 42 \cdot 16 + 15 = 687.
+\]
+\end{infonote}
+
 \begin{theorytask}[]
 Wykonaj poniższe działania w systemie binarnym. Wynik pozostaw w systemie binarnym.
 \begin{enumerate}[label=\alph*)]
@@ -257,9 +294,22 @@ Oblicz wartości poniższych wyrażeń. Wszystkie wyniki podaj w systemie dziesi
     \item $(213)_4\cdot(12)_3$
     \item $(156)_7-(23)_4$
     \item $(2A)_{12}+(10101)_2$
-    \item $(345)_6:(3)_4$
+    \item $(343)_6:(3)_4$
     \item $(1111)_2+(42)_7-(20)_5$
     \item $(100)_3\cdot(14)_5$
     \item $(A0)_{12}-(123)_4+(31)_7$
+\end{enumerate}
+\end{theorytask}
+
+\begin{theorytask}[]
+Zapisz wielomian $W(x) = x^4 - 2x^3 + 4x - 5$ w postaci Hornera i oblicz $W(3)$.
+\end{theorytask}
+
+\begin{theorytask}[]
+Korzystając ze schematu Hornera, zamień na system dziesiętny liczby:.
+\begin{enumerate}[label=\alph*)]
+    \item $(21012)_3$
+    \item $(4302)_5$
+    \item $(B3D)_{16}$
 \end{enumerate}
 \end{theorytask}

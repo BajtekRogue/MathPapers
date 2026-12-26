@@ -6,16 +6,16 @@ Plik o nazwie \texttt{main.cpp} kompilujemy poleceniem
 \begin{lstlisting}[numbers=none]
 g++ main.cpp -o main
 \end{lstlisting}
-Generuje to plik wykonawczy o nazwe \texttt{main}, który następnie możemy uruchomić poleceniem
+Generuje to plik wykonawczy o nazwie \texttt{main}, który następnie możemy uruchomić poleceniem
 \begin{lstlisting}[numbers=none]
 ./main
 \end{lstlisting}
 Oczywiście nazwa pliku wykonawczego jest dowolna i nie musi być taka sama jak pliku źródłowego (możemy skompilować \texttt{main.cpp} do \texttt{abcd}).
 Jeśli nie podamy nazwy pliku wykonawczego, to defaultowo dostaniemy \texttt{a.out}.
-Język \texttt{C++} domyślnie nie informuje nas o błedach w kodzie.
-Możemy włączyć tę opcje flagami kompilacji
+Język \texttt{C++} domyślnie nie informuje nas o błędach w kodzie.
+Możemy włączyć tę opcję flagami kompilacji.
 Flagi \texttt{-Wall}, sprawi, że kompilator ostrzeże nas o potencjalnych problemach w kodzie, które zauważył.
-Natomiast \texttt{-Werror}, sprawi, że kompilator będzie traktował ostrzeżenia jako błedy.
+Natomiast \texttt{-Werror}, sprawi, że kompilator będzie traktował ostrzeżenia jako błędy.
 \begin{lstlisting}[numbers=none]
 g++ main.cpp -Wall -Werror -o main
 \end{lstlisting}

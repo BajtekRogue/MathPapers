@@ -12,6 +12,7 @@
     "cdirective",
     "cident",
     "ckeyword",
+    "cmath",
     "codegray",
     "coperator",
     "cout",
@@ -56,6 +57,7 @@
     "upquote",
     "Vigen",
     "vigenere",
+    "Werror",
     "XTWYTBFSNJ",
     "XTYFW"
   ]
